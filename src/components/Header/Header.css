@@ -1,0 +1,685 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+  font-family: 'Jost', sans-serif !important;
+
+
+}
+
+
+.Header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10vh;
+  z-index: 3;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), transparent);
+}
+
+.hd-container {
+  position: relative;
+  height: 100%;
+  padding: 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.hd-part-1 {
+  width: 20%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+}
+
+.nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.nav-btn {
+  transition: background 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hd-logo img {
+  width: 75%;
+  height: 40px;
+  display: block;
+}
+
+
+.hd-part-2 {
+  width: 35%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+}
+
+
+
+.list li a {
+  border-radius: 25px;
+  transition: background 0.2s;
+}
+
+.list li a:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.list {
+  display: flex;
+  align-items: stretch;
+  list-style: none;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: visible;
+}
+
+.list li a,
+.drop-btn {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.drop-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link-active {
+  position: relative;
+}
+
+.link-active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: red;
+}
+
+
+.dropdown {
+  position: relative;
+}
+
+.drop-btn {
+  border-radius: 25px;
+  transition: background 0.2s;
+}
+
+.drop-btn:hover,
+.dropdown:hover .drop-btn {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+
+.drop-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.drop-menu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 10px;
+}
+
+.drinks-menu {
+  width: 320px;
+}
+.drop-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.drop-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+.tv-menu {
+  width: 210px;
+}
+
+
+.list .drop-link {
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 15px 15px;
+  white-space: nowrap;
+  border-radius: 0;
+}
+
+.list .drop-link:hover {
+  background: #f4f4f4;
+}
+.arrow {
+  font-size: 16px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+
+.list .first-link {
+  padding: 15px 14px;
+  border-bottom: 1px solid #ececec;
+  margin-bottom: 10px;
+}
+.list li {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.dropdown {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.hd-part-2 {
+  width: auto;
+}
+
+.list {
+  width: fit-content;
+}
+
+
+.user-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: white;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.user-icon:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+/* ===== Yan menyu ===== */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #0b1e3a;
+  padding: 90px 35px 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 60px;
+  overflow-y: auto;
+  z-index: -1;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.side-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 300px;
+  flex-shrink: 0;
+}
+
+.side-left > * {
+  flex-shrink: 0;
+}
+
+.side-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.side-logo {
+  display: none;
+}
+
+/* ===== Linklər ===== */
+.side-link {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 2px 0;
+}
+
+.side-link.side-active {
+  border-bottom: 4px solid #db0a40;
+  padding-bottom: 4px;
+}
+
+.side-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.side-btn svg {
+  font-size: 22px;
+}
+
+/* ===== Yan dropdown ===== */
+.side-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
+}
+
+.side-drop.open {
+  max-height: 300px;
+  opacity: 1;
+  margin: 8px 0 20px;
+}
+
+.side-drop a {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 3.5px 15px;
+  margin-left: -15px;
+  border-radius: 25px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.side-drop a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.side-link:hover,
+.side-drop a:hover {
+  opacity: 0.8;
+}
+
+/* ===== Header menyu açıq olanda ===== */
+.drop-btn:focus {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.menu-open {
+  background: #0b1e3a;
+}
+
+.user-icon {
+  transition: background 0.2s, margin 0.2s;
+}
+
+.menu-open .user-icon {
+  margin-right: 25px;
+}
+
+/* ===== Laptop (1024px) ===== */
+@media screen and (max-width: 1024px) {
+  .list {
+    height: 46px;
+    border-radius: 30px;
+  }
+
+  .list li a,
+  .drop-btn {
+    padding: 0 14px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .hd-logo img {
+    height: 34px;
+  }
+
+  .side-menu {
+    padding: 70px 30px 30px;
+  }
+
+
+
+ 
+
+  .side-link {
+    font-size: 25px;
+    padding: 6px 0;
+  }
+
+  .side-btn {
+    gap: 10px;
+    text-align: left;
+  }
+
+  .side-btn svg {
+    font-size: 18px;
+  }
+
+  .side-drop a {
+    font-size: 15px;
+    padding: 6px 15px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .side-drop.open {
+    margin: 6px 0 14px;
+  }
+}
+
+/* ===== Tablet (768px) ===== */
+@media screen and (max-width: 768px) {
+  .hd-part-2 {
+    display: none;
+  }
+
+  .hd-part-1 {
+    width: auto;
+  }
+
+  .hd-logo img {
+    width: auto;
+    height: 32px;
+  }
+
+  .menu-open .hd-logo {
+    display: none;
+  }
+
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .user-icon {
+    font-size: 24px;
+  }
+
+  .side-menu {
+    padding: 91px 40px 40px 42px;   /* sol 42px = X düyməsinin ortası (22 + 40/2): kartlar oradan başlayır, redbull.com kimi */
+  }
+
+  .side-left {
+    align-items: center;
+    text-align: center;
+    min-height: 100%;
+  }
+
+  .side-left > * {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .side-left > :last-child {
+    margin-bottom: auto;
+  }
+
+  .side-logo {
+    display: block;
+    margin-top: auto;
+    margin-bottom: 25px;
+  }
+
+  .side-logo img {
+    height: 30px;
+  }
+
+  .side-link {
+    font-size: 38px;
+    font-weight: 600;
+    padding: 8px 0;
+  }
+
+  .side-btn {
+    position: relative;
+    justify-content: center;
+  }
+
+  .side-btn svg {
+    position: absolute;
+    right: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .side-drop,
+  .side-drop a {
+    align-items: center;
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .side-drop a {
+    font-size: 20px;
+    padding: 10px 0;
+  }
+}
+
+/* ===== Mobil (480px) ===== */
+@media screen and (max-width: 480px) {
+  .hd-container {
+    padding: 0 15px;
+  }
+
+  .hd-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hd-logo img {
+    width: 100%;
+    height: 36px;
+  }
+
+  .nav-btn,
+  .user-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-btn {
+    font-size: 18px;
+  }
+
+  .user-icon {
+    font-size: 22px;
+  }
+
+  .menu-open .user-icon {
+    margin-right: 0;
+  }
+
+  .side-menu {
+    padding: 70px 18px 100px 15px;  /* sol 15px = X düyməsinin sol kənarı (redbull.com mobil kimi) */
+  }
+
+  .side-left {
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .side-left > * {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .side-logo {
+    align-self: center;
+    margin-bottom: 20px;
+  }
+
+  .side-logo img {
+    height: 32px;
+  }
+
+  .side-link {
+    font-size: 31px;
+    padding: 6px 0;
+  }
+
+  .side-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .side-btn svg {
+    position: static;
+    transform: none;
+  }
+
+  .side-drop,
+  .side-drop a {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .side-drop.open {
+    margin: 0 0 15px;
+  }
+
+  .side-drop a {
+    font-size: 18px;
+    padding: 12px 0;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .side-drop a:hover {
+    background: none;
+    color: white;
+  }
+}
+
+/* ===== Laptop yan menyu (769px - 1024px) =====
+   Sol sütun 300px -> 180px daralır, kartlar sola yaxınlaşır (redbull.com kimi).
+   Uzun linklər iki sətrə keçir. Planşet/mobil (768px və kiçik) toxunulmur. */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  /* Logo redbull.com-dakı ölçüdə (~155px en) */
+  .hd-part-1 {
+    width: auto;
+  }
+
+  .hd-logo img {
+    width: auto;
+    height: 25px;
+  }
+
+  .side-menu {
+    gap: 40px;
+  }
+
+  .side-left {
+    min-width: 0;
+    width: 180px;
+    flex: 0 0 180px;
+  }
+
+  .side-link {
+    font-size: 22px;
+  }
+}
+
+/* ===== Planşet/mobil yan menyu (768px və kiçik) =====
+   redbull.com kimi: əvvəl linklər (bütün ekran), aşağı sürüşdürəndə içkilər. */
+@media screen and (max-width: 768px) {
+  .side-menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .side-left {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .side-right {
+    width: 100%;
+    flex: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);   /* linklərlə içkilər arasında nazik xətt */
+    padding-top: 48px;
+  }
+}
+
+/* ===== Menyu açıq: yuxarıda yüngül kölgə (redbull.com kimi) =====
+   Sürüşdürəndə kartlar X və istifadəçi ikonunun altında yavaş-yavaş itir.
+   z-index: -1 => yan menyunun üstündə, X/logo/ikonun altında qalır. */
+.menu-open::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 90px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 30, 58, 0.85) 0%,
+    rgba(11, 30, 58, 0.55) 50%,
+    rgba(11, 30, 58, 0) 100%
+  );
+}

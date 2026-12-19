@@ -1,0 +1,212 @@
+.side-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.sc-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.sc-head h2 {
+  margin: 0;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.sc-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  text-decoration: none;
+  transition: background 0.2s;
+  white-space: nowrap;   /* "Hamısına bax" heç vaxt iki sətrə bölünmür */
+  flex-shrink: 0;        /* başlıq uzun olanda düymə sıxılmır */
+}
+
+.sc-all:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== KÖLGƏNİN ENİ: yalnız --peek rəqəmini dəyiş =====
+   Slayd başlıqdan --peek qədər SOLA uzanır, kölgə də o enə olur.
+   Əvvəlki kartdan görünən hissə = --peek - 16px (boşluq).
+   Məs: 60px => 44px görünür, 80px => 64px görünür. */
+.sc-slider-wrap {
+  --peek: 60px;
+  position: relative;
+  margin-left: calc(-1 * var(--peek));
+}
+
+.sc-slider-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--peek);
+  height: 100%;
+  background: linear-gradient(to right, rgba(11, 30, 58, 0.9), rgba(11, 30, 58, 0.35));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.sc-slider-wrap.shadow-left::before {
+  opacity: 1;
+}
+
+.sc-slider {
+  padding-left: var(--peek);   
+  margin-right: -35px;
+  padding-right: 35px;
+  overflow: hidden;
+  touch-action: pan-y;   
+  cursor: grab;
+  user-select: none;
+}
+
+.sc-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.45s ease;
+}
+
+.sc-track.dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.drink-card {
+  flex: 0 0 258px;
+  height: 385px;
+  margin: 0;
+  background: linear-gradient(to bottom, #ffffff, #f2f2f2);
+  border-radius: 8px;
+  padding: 36px 16px 0;
+  text-decoration: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drink-card h3 {
+  color: #0f1e35;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  margin: 0 0 22px;
+}
+
+.drink-card img {
+  width: 56%;
+  height: auto;
+  margin-top: auto;
+  margin-bottom: -45px;
+  transition: transform 0.3s ease;
+}
+
+.drink-card:hover img {
+  transform: translateY(-10px);
+}
+
+.sc-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(60, 60, 60, 0.85);
+  color: white;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.sc-arrow:hover {
+  background: rgba(30, 30, 30, 0.95);
+}
+
+.sc-arrow.left { left: calc(var(--peek) / 2 - 17px); }  
+.sc-arrow.right { right: -17px; }
+
+@media screen and (max-width: 1024px) {
+  .sc-arrow {
+    display: none;
+  }
+
+  .sc-slider-wrap {
+    --peek: 40px;
+  }
+
+  .drink-card {
+    flex: 0 0 calc((100% - 32px) / 3);
+    height: 330px;
+    padding-top: 28px;
+  }
+
+  .drink-card h3 {
+    font-size: 25px;
+    margin-bottom: 16px;
+  }
+
+  .sc-head h2 {
+    font-size: 28px;
+  }
+}
+
+/* ===== Planşet (768px və kiçik): 2 kart tam, 3-cünün ~24px-i görünür ===== */
+@media screen and (max-width: 768px) {
+  .sc-slider-wrap {
+    --peek: 40px;            /* əvvəlki kartın 24px-i görünür */
+  }
+
+  .sc-slider {
+    margin-right: -40px;     /* yan menyunun sağ padding-i qədər */
+    padding-right: 40px;
+  }
+
+  .drink-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+}
+
+/* ===== Mobil (480px və kiçik): 1 kart tam, 2-cinin ~35px-i görünür (redbull.com kimi) ===== */
+@media screen and (max-width: 480px) {
+  .sc-slider-wrap {
+    --peek: 15px;
+  }
+
+  .sc-slider {
+    margin-right: -18px;
+    padding-right: 18px;
+  }
+
+  .drink-card {
+    flex: 0 0 calc(100% - 33px);
+    aspect-ratio: 4 / 5;      /* 375px ekranda ~309 x 386 */
+  }
+
+  .sc-head h2 {
+    font-size: 20px;
+  }
+}

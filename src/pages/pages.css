@@ -1,0 +1,102 @@
+/* ===== İçki səhifələri ===== */
+.page {
+  min-height: 100vh;
+  padding: 120px 40px 60px;   /* yuxarıda header üçün yer */
+  background: #0b1e3a;
+  color: white;
+}
+
+.page-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 32px;
+}
+
+.page-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.page-back:hover {
+  color: white;
+}
+
+/* Kartlar şəbəkəsi */
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.page-card {
+  height: 385px;
+  background: linear-gradient(to bottom, #ffffff, #f2f2f2);
+  border-radius: 8px;
+  padding: 36px 16px 0;
+  text-decoration: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-card h3 {
+  color: #0f1e35;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.page-card img {
+  width: 56%;
+  margin-top: auto;
+  margin-bottom: -45px;
+  transition: transform 0.3s ease;
+}
+
+.page-card:hover img {
+  transform: translateY(-10px);
+}
+
+/* Bir içkinin səhifəsi */
+.page-detail {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.page-detail img {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.page-text {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media screen and (max-width: 768px) {
+  .page {
+    padding: 100px 20px 40px;
+  }
+
+  .page-title {
+    font-size: 30px;
+  }
+
+  .page-detail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .page-detail img {
+    width: 160px;
+  }
+}
