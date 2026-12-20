@@ -1,0 +1,134 @@
+/* Solda şəkil (38%), sağda yazılar; aralarında 41px boşluq */
+.sustainability {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  align-items: center;
+  column-gap: 41px;
+  padding: 90px 5vw;
+  background-color: #ffffff;
+}
+
+/* Şəkil olduğu kimi, sütunun tam enində */
+.sustainability__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sustainability__content {
+  max-width: 660px;
+  color: #000f1e;
+}
+
+/* "DAYANIQLILIQ": 15px, boz */
+.sustainability__eyebrow {
+  margin: 0 0 15px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
+  color: #666f78;
+}
+
+/* Başlıq: 91px, sətirlər arası 86px */
+.sustainability__title {
+  margin: 0 0 25px;
+  font-size: clamp(44px, 7vw, 91px);
+  font-weight: 600;
+  line-height: 0.945;
+}
+
+/* Mətn: 20px, sətir hündürlüyü 30px */
+.sustainability__text {
+  margin: 0 0 43px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+/* "Bir bankanın həyat dövrü" düyməsi: 253x48px */
+.sustainability__button {
+  height: 48px;
+  padding: 0 36px;
+  font-size: 16px;
+  line-height: 48px;
+}
+
+/* Laptop 1024px: şəkil kiçilir (20%), başlıq 82px, mətn 20px qalır */
+@media (max-width: 1024px) {
+  .sustainability {
+    grid-template-columns: 20% 1fr;
+    column-gap: 40px;
+    padding: 72px 64px;
+  }
+
+  .sustainability__title {
+    font-size: 8vw;
+  }
+}
+
+/* Tablet 768px: şəkil yuxarı, yazılar aşağı */
+@media (max-width: 768px) {
+ .sustainability {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    padding: 56px 40px;
+    text-align: center;
+  }
+
+  .sustainability__image {
+    width: 83%;
+    max-width: 568px;
+    justify-self: center;
+  }
+
+  .sustainability__content {
+    max-width: 690px;
+    margin: 0 auto;
+  }
+
+  /* Başlıq 70px, 2 sətir */
+  .sustainability__title {
+    margin-bottom: 20px;
+    font-size: 70px;
+    line-height: 0.96;
+  }
+
+  /* Mətn 19px */
+  .sustainability__text {
+    font-size: 19px;
+    line-height: 28px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .sustainability {
+    padding: 44px 20px;
+  }
+
+  .sustainability__image {
+    max-width: 260px;
+  }
+
+  .sustainability__eyebrow {
+    font-size: 14px;
+  }
+
+  .sustainability__title {
+    font-size: 36px;
+  }
+
+  .sustainability__text {
+    margin-bottom: 28px;
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .sustainability__button {
+    height: 44px;
+    padding: 0 28px;
+    font-size: 15px;
+    line-height: 44px;
+  }
+}

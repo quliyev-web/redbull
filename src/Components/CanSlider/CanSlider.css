@@ -1,0 +1,270 @@
+.can-slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  height: clamp(500px, 50vw, 680px);
+  background-color: #ffffff;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Sol yarının rəngi, sağ yarı ağ qalır */
+.can-slider__color {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  transition: background-color 0.5s;
+}
+
+/* Bütün slaydlar eyni xanaya düşür (üst-üstə), yalnız aktivi görünür */
+.can-slider__slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.can-slider__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.can-slider__content {
+  z-index: 2;
+  align-self: center;
+  padding-left: 3.1vw;
+}
+
+.can-slider__eyebrow {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.can-slider__title {
+  margin: 0 0 16px;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.can-slider__text {
+  margin: 0 0 28px;
+  font-size: 18px;
+}
+
+.can-slider__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.can-slider__buttons .btn {
+  padding: 15px 30px;
+  font-size: 16px;
+}
+
+/* Oxlar bölmənin sol-aşağı küncündə durur */
+.can-slider__arrows {
+  position: absolute;
+  left: 3.1vw;
+  bottom: 40px;
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+}
+
+.can-slider__arrow {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.18);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.5s;
+}
+
+.can-slider__arrow:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Bankaların qatı: sağ sütunun üstündə durur, tutub sürüşdürmək olur */
+.can-slider__cans {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  z-index: 1;
+  cursor: grab;
+  user-select: none;
+  /* Üfüqi hərəkəti biz idarə edirik, şaquli scroll işləməyə davam edir */
+  touch-action: pan-y;
+}
+
+.can-slider__cans:active {
+  cursor: grabbing;
+}
+
+/* Hər banka öz yerinə yumşaq keçir (yer, ölçü, əyilmə, şəffaflıq) */
+.can-slider__can {
+  position: absolute;
+  width: auto;
+  /* Hadisələri şəkil yox, qat alsın (şəkil öz-özünə sürüşməsin) */
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.22));
+  transition: left 0.6s ease, top 0.6s ease, height 0.6s ease,
+    transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* Laptop 1024px: bölmə hündürləşir, başlıq dar qutuda 3 sətrə bölünür,
+   düymələr alt-alta düzülür, bankalar sağ yarıda böyük görünür */
+@media (max-width: 1024px) {
+  .can-slider {
+    height: 720px;
+  }
+
+  .can-slider__slide {
+    grid-template-columns: 50% 50%;
+  }
+
+  /* Bankaların qatı sağ yarını tutur, öndəki banka rəng sərhədinin üstündədir */
+  .can-slider__cans {
+    width: 50%;
+  }
+
+  .can-slider__content {
+    max-width: 340px;
+    padding-left: 40px;
+  }
+
+  .can-slider__eyebrow {
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+
+  /* Başlıq 56px */
+  .can-slider__title {
+    margin-bottom: 26px;
+    font-size: 56px;
+    line-height: 57px;
+  }
+
+  /* Mətn 20px */
+  .can-slider__text {
+    margin-bottom: 43px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  /* Düymələr alt-alta, aralarında 18px */
+  .can-slider__buttons {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .can-slider__buttons .btn {
+    height: 48px;
+    padding: 0 36px;
+    font-size: 16px;
+    line-height: 48px;
+  }
+
+  .can-slider__arrows {
+    left: 40px;
+    bottom: 80px;
+  }
+}
+
+/* Tablet 768px: mətn yuxarı, bankalar aşağı, rəng bütün kartı tutur */
+@media (max-width: 768px) {
+  .can-slider {
+    height: auto;
+    /* Aşağıda oxlar üçün yer */
+    padding-bottom: 84px;
+  }
+
+  .can-slider__slide {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 460px;
+  }
+
+  .can-slider__color {
+    width: 100%;
+  }
+
+  .can-slider__content {
+    max-width: none;
+    padding: 56px 24px 76px;
+    text-align: center;
+  }
+
+  /* Başlıq 48px, bir sətirdə */
+  .can-slider__title {
+    margin-bottom: 22px;
+    font-size: 48px;
+    line-height: 1.1;
+  }
+
+  .can-slider__text {
+    margin-bottom: 40px;
+  }
+
+  /* Düymələr yan-yana, ortada */
+  .can-slider__buttons {
+    flex-direction: row;
+    justify-content: center;
+    gap: 17px;
+  }
+
+  .can-slider__arrows {
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+  }
+
+  /* Bankalar mətnin altında, tam enli qatda düzülür */
+  .can-slider__cans {
+    top: auto;
+    right: auto;
+    left: 0;
+    bottom: 84px;
+    width: 100%;
+    height: 460px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .can-slider__slide {
+    grid-template-rows: auto 280px;
+  }
+
+  .can-slider__cans {
+    height: 280px;
+  }
+
+  .can-slider__content {
+    padding: 44px 20px 0;
+  }
+
+  .can-slider__buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .can-slider__buttons .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+}
