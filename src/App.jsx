@@ -7,17 +7,17 @@ import { Route, Routes, BrowserRouter } from 'react-router-dom';
 import Account from './components/Account/Account';
 import Register from './components/Register/Register';
 
-import ProductIntro from './Components/ProductIntro/ProductIntro';
-import CanSlider from './Components/CanSlider/CanSlider';
-import IllustrationSlider from './Components/IllustrationSlider/IllustrationSlider';
-import CompanyVideo from './Components/CompanyVideo/CompanyVideo';
-import Sustainability from './Components/Sustainability/Sustainability';
-import SupportCenter from './Components/SupportCenter/SupportCenter';
+import ProductIntro from './components/ProductIntro/ProductIntro';
+import CanSlider from './components/CanSlider/CanSlider';
+import IllustrationSlider from './components/IllustrationSlider/IllustrationSlider';
+import CompanyVideo from './components/CompanyVideo/CompanyVideo';
+import Sustainability from './components/Sustainability/Sustainability';
+import SupportCenter from './components/SupportCenter/SupportCenter';
 
-import originalCan from './Components/Images/redbull-energy-drink.jpg';
-import sugarfreeCan from './Components/Images/redbull-sugarfree.jpg';
+import originalCan from './components/Images/redbull-energy-drink.jpg';
+import sugarfreeCan from './components/Images/redbull-sugarfree.jpg';
 
-function Home() {
+function Drinks() {
   return (
     <div className="app">
       <div className="intro-stack">
@@ -32,7 +32,6 @@ function Home() {
           buttonVariant="red"
           isSticky
         />
-
         <ProductIntro
           eyebrow="ŞƏKƏRSİZ QANADLAAAR"
           title="Şəkərsiz Enerji İçkisi"
@@ -73,7 +72,7 @@ function App() {
         <Header />
 
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/ickiler" element={<Drinks />} />
           <Route path="/Account" element={<Account />} />
           <Route path="/qeydiyyat" element={<Register />} />
         </Routes>
