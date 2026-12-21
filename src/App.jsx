@@ -4,6 +4,7 @@ import './App.css';
 
 import Header from './components/Header/Header';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
+
 import Account from './components/Account/Account';
 import Register from './components/Register/Register';
 
@@ -70,7 +71,6 @@ function App() {
     <BrowserRouter>
       <div className="App">
         <Header />
-
         <Routes>
           <Route path="/ickiler" element={<Drinks />} />
           <Route path="/Account" element={<Account />} />
