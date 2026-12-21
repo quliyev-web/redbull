@@ -33,6 +33,7 @@ function Drinks() {
           buttonVariant="red"
           isSticky
         />
+
         <ProductIntro
           eyebrow="ŞƏKƏRSİZ QANADLAAAR"
           title="Şəkərsiz Enerji İçkisi"
@@ -71,6 +72,7 @@ function App() {
     <BrowserRouter>
       <div className="App">
         <Header />
+
         <Routes>
           <Route path="/ickiler" element={<Drinks />} />
           <Route path="/Account" element={<Account />} />
