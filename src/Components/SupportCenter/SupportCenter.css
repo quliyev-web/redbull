@@ -1,0 +1,119 @@
+.support-center {
+  position: relative;
+  z-index: 2;
+  padding: 110px 5vw 64px;
+  background-color: #ffffff;
+}
+
+/* Açıq boz kart, künclər 8px yuvarlaq */
+.support-center__card {
+  padding: 44px 64px 38px;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+  color: #000f1e;
+}
+
+/* "DƏSTƏK VƏ ƏLAQƏ": 18px, boz */
+.support-center__eyebrow {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #636c75;
+}
+
+/* Başlıq: 64px */
+.support-center__title {
+  margin: 0 0 15px;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Mətn: 20px */
+.support-center__text {
+  margin: 0 0 34px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+/* "Dəstək al" düyməsi: 136x48px */
+.support-center__button {
+  height: 48px;
+  padding: 0 34px;
+  font-size: 16px;
+  line-height: 48px;
+}
+
+/* Laptop 1024px: kənarlardan 64px boşluq, ölçülər masaüstü ilə eynidir */
+@media (max-width: 1024px) {
+  .support-center {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+/* Tablet 768px */
+@media (max-width: 768px) {
+  .support-center {
+    padding: 56px 40px 48px;
+  }
+
+  .support-center__card {
+    padding: 44px 40px 40px;
+  }
+
+  .support-center__eyebrow,
+  .support-center__title,
+  .support-center__text {
+    text-align: center;
+  }
+
+  .support-center__eyebrow {
+    font-size: 17px;
+  }
+
+  /* Başlıq 52px */
+  .support-center__title {
+    font-size: 52px;
+  }
+
+  /* Mətn 18px */
+  .support-center__text {
+    margin-bottom: 30px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .support-center {
+    padding: 40px 12px 40px;
+  }
+
+  .support-center__card {
+    padding: 28px 20px;
+  }
+
+  .support-center__eyebrow {
+    font-size: 14px;
+  }
+
+  .support-center__title {
+    font-size: 30px;
+  }
+
+  .support-center__text {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .support-center__button {
+    height: 44px;
+    padding: 0 28px;
+    font-size: 15px;
+    line-height: 44px;
+  }
+}
