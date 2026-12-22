@@ -1,0 +1,272 @@
+.product-formula {
+  position: relative;
+  /* Son kart ekrandan aşağı çıxsa da, fonun içində qalsın */
+  padding-bottom: 110px;
+  background-color: #f6f6f6;
+  color: #000f1e;
+}
+
+.product-formula__track {
+  height: 500vh;
+}
+
+.product-formula__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.product-formula__can-box {
+  position: absolute;
+  top: 20vh;
+  left: 27.5%;
+  height: 72vh;
+  transform: translateX(-50%);
+  filter: drop-shadow(18px 22px 20px rgba(30, 20, 70, 0.3));
+}
+
+.product-formula__can {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+/* Qapaq: başda bankanın arxasındadır, görünmür.
+   Yeri düz gəlməsə: eni width ilə, sağa-sola left ilə,
+   yuxarı-aşağı is-open içindəki 14% ilə düzəlt */
+.product-formula__cap {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 31%;
+  height: auto;
+  opacity: 0;
+  transform: translate(-50%, 115%);
+  transition: transform 0.35s ease-out, opacity 0.1s;
+}
+
+.product-formula__can-box.is-open .product-formula__cap {
+  opacity: 1;
+  transform: translate(-50%, 14%);
+}
+
+/* Bütün kartlar eyni xanadadır, ona görə üst-üstə durur */
+.product-formula__cards {
+  position: absolute;
+  top: min(71vh, calc(100vh - 262px));
+  left: 27.5%;
+  z-index: 2;
+  display: grid;
+  width: 330px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.product-formula__card {
+  grid-area: 1 / 1;
+  padding: 18px 18px 24px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(0, 0, 0, 0.06);
+  transform-origin: top center;
+}
+
+.product-formula__card h3 {
+  margin-bottom: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.product-formula__card p {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.product-formula__content {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  width: 45%;
+  transform: translateY(-50%);
+}
+
+.product-formula__eyebrow {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5b6670;
+}
+
+.product-formula__title {
+  max-width: 8.5em;
+  margin-bottom: 22px;
+  font-size: clamp(38px, 4.8vw, 72px);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.product-formula__text {
+  max-width: 520px;
+  margin-bottom: 24px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.product-formula__sizes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 38px;
+  padding: 18px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  font-size: 16px;
+}
+
+.product-formula__icon {
+  color: #6b7680;
+}
+
+.product-formula__size {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: #e2e4e7;
+}
+
+.product-formula__button {
+  padding: 15px 33px;
+  font-size: 16px;
+}
+
+/* Laptop 1024px */
+@media (max-width: 1024px) {
+  .product-formula__cards {
+    width: 300px;
+  }
+
+  .product-formula__card p {
+    font-size: 16px;
+  }
+}
+/* Tablet 768px: yazılar, banka, kartlar və ən altda düymə */
+@media (max-width: 768px) {
+  .product-formula {
+    padding-bottom: 0;
+  }
+
+  /* 1240px = bölmənin öz hündürlüyü, 1600px = kartların növbə ilə gəlməsi üçün scroll */
+  .product-formula__track {
+    height: calc(1240px + 1600px);
+  }
+
+  /* Bölmə ekrandan hündürdür: əvvəl aşağıya qədər scroll olunur,
+     sonra ilişib qalır və kartlar bir-birinin üstünə gəlir */
+  .product-formula__stage {
+    top: min(0px, calc(100vh - 1240px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 1240px;
+    padding: 90px 40px 0;
+    text-align: center;
+  }
+
+  /* contents: qutu itir, içindəkilər birbaşa stage-in elementi olur, order işləyir */
+  .product-formula__content {
+    display: contents;
+  }
+
+  .product-formula__title {
+    max-width: none;
+    margin-bottom: 20px;
+    font-size: 48px;
+  }
+
+  .product-formula__text {
+    max-width: 500px;
+    line-height: 28px;
+  }
+
+  .product-formula__sizes {
+    margin-bottom: 74px;
+  }
+
+  .product-formula__can-box {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 1;
+    flex-shrink: 0;
+    height: 548px;
+    transform: none;
+  }
+
+  /* Mənfi margin kartları bankanın aşağı hissəsinin üstünə çıxarır */
+  .product-formula__cards {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 2;
+    width: 316px;
+    margin-top: -118px;
+    transform: none;
+    text-align: left;
+  }
+
+  .product-formula__button {
+    order: 3;
+    margin-top: 40px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .product-formula__track {
+    height: calc(1200px + 1600px);
+  }
+
+  .product-formula__stage {
+    top: min(0px, calc(100vh - 1200px));
+    height: 1200px;
+    padding: 66px 24px 0;
+  }
+
+  .product-formula__title {
+    max-width: 8.5em;
+    font-size: 38px;
+    line-height: 41px;
+  }
+
+  .product-formula__text {
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  /* Dar qutu: "Mövcud ölçülər" üstdə, 250 ml və 355 ml altda */
+  .product-formula__sizes {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 18px;
+    width: 180px;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  .product-formula__can-box {
+    height: 460px;
+  }
+
+  .product-formula__cards {
+    max-width: 100%;
+  }
+
+  /* Mobildə arxadakı kartların kənarı görünmür, yeni kart yerindəcə görünür */
+  .product-formula__card {
+    transform: none !important;
+  }
+}

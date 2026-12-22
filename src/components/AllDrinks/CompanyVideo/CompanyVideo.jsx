@@ -1,6 +1,6 @@
 import './CompanyVideo.css';
 import ScrollExpand from '../ScrollExpand/ScrollExpand';
-import companyVideo from '../Videos/1987.mp4';
+import companyVideo from '../../Videos/1987.mp4';
 
 function CompanyVideo() {
   return (

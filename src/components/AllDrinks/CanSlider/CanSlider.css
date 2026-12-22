@@ -243,28 +243,38 @@
     height: 460px;
   }
 }
-
 /* Mobil 500px */
 @media (max-width: 500px) {
   .can-slider__slide {
-    grid-template-rows: auto 280px;
+    grid-template-rows: auto 457px;
   }
 
   .can-slider__cans {
-    height: 280px;
+    height: 457px;
   }
 
   .can-slider__content {
-    padding: 44px 20px 0;
+    padding: 82px 24px 64px;
   }
 
+  .can-slider__title {
+    margin-bottom: 24px;
+    font-size: 38px;
+  }
+
+  .can-slider__text {
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  /* Düymələr alt-alta, hər biri öz yazısının enində */
   .can-slider__buttons {
     flex-direction: column;
     align-items: center;
+    gap: 16px;
   }
 
   .can-slider__buttons .btn {
-    width: 100%;
-    max-width: 280px;
+    padding: 0 33px;
   }
 }
