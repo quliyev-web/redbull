@@ -5,7 +5,7 @@ import { PiDotsNineBold } from "react-icons/pi";
 import { LuUser } from "react-icons/lu";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
-import logo from "../image/redbul.svg";
+import logo from "../Images/redbul.svg";
 import SideRedbull from "../SideRedbull/SideRedbull";
 
 function Header() {

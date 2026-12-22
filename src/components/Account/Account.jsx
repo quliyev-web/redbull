@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import "./Account.css";
-import logo from "../image/redbul.svg"
+import logo from "../Images/redbul.svg"
 import { NavLink } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
