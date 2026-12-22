@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import './IllustrationSlider.css';
-import partyImage from '../Images/party-and-socializing.jpg';
-import fitnessImage from '../Images/fitness.jpg';
-import driveImage from '../Images/drive.jpg';
-import workImage from '../Images/work.jpg';
-import studyImage from '../Images/study.jpg';
-import gamingImage from '../Images/gaming.jpg';
+import partyImage from '../../Images/party-and-socializing.jpg';
+import fitnessImage from '../../Images/fitness.jpg';
+import driveImage from '../../Images/drive.jpg';
+import workImage from '../../Images/work.jpg';
+import studyImage from '../../Images/study.jpg';
+import gamingImage from '../../Images/gaming.jpg';
 
 // 6 slaydın şəkli, başlığı və mətni.
 // Başlıqdakı \n orijinaldakı kimi sətri iki yerə bölür

@@ -1,0 +1,168 @@
+.product-questions {
+  padding: 80px 7.5% 110px;
+  background-color: #f7f7f7;
+  color: #000f1e;
+  text-align: center;
+}
+
+.product-questions__title {
+  margin-bottom: 60px;
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Solda suallar, sağda seçilmiş sualın cavabı */
+.product-questions__row {
+  display: grid;
+  grid-template-columns: 47% 47%;
+  justify-content: space-between;
+  align-items: start;
+  text-align: left;
+}
+
+.product-questions__list {
+  display: grid;
+  gap: 12px;
+}
+
+.product-questions__item {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 10px;
+  background-color: #fcfcfc;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  color: inherit;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.product-questions__item:hover,
+.product-questions__item.is-active {
+  background-color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-questions__answer {
+  font-size: 19px;
+  line-height: 1.55;
+  animation: answer-in 0.4s ease;
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.product-questions__link {
+  margin-top: 18px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 19px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.product-questions__button {
+  margin-top: 76px;
+  padding: 15px 34px;
+  font-size: 16px;
+}
+/* Ox və sualın altındakı cavab masaüstündə görünmür */
+.product-questions__arrow,
+.product-questions__answer--inline {
+  display: none;
+}
+
+/* Tablet 768px */
+@media (max-width: 768px) {
+  .product-questions {
+    padding: 72px 40px 90px;
+  }
+
+  .product-questions__title {
+    font-size: 48px;
+  }
+
+  /* Suallar bütün eni tutur */
+  .product-questions__row {
+    grid-template-columns: 1fr;
+  }
+
+  .product-questions__list {
+    gap: 8px;
+  }
+
+  /* Sual solda, ox sağda. Hündürlük: 27 + 8 + 8 = 43px */
+  .product-questions__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 17px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .product-questions__arrow {
+    display: flex;
+    flex-shrink: 0;
+    color: #6b7680;
+  }
+
+  /* Sağdakı cavab gizlənir, sualın altındakı görünür */
+  .product-questions__answer--side {
+    display: none;
+  }
+
+  .product-questions__answer--inline {
+    display: block;
+    padding: 8px 0 24px;
+    font-size: 18px;
+    line-height: 28px;
+    text-align: center;
+  }
+
+  /* Suallarla düymə arasında 80px, düymənin hündürlüyü 48px */
+  .product-questions__button {
+    height: 48px;
+    margin-top: 80px;
+    padding: 0 33px;
+    line-height: 48px;
+  }
+}
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .product-questions {
+    padding: 28px 24px 72px;
+  }
+
+  .product-questions__title {
+    margin-bottom: 54px;
+    font-size: 38px;
+  }
+
+  .product-questions__item {
+    padding: 7px 17px;
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .product-questions__answer--inline,
+  .product-questions__link {
+    font-size: 17px;
+    line-height: 27px;
+  }
+}

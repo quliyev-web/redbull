@@ -1,3 +1,5 @@
+// 1) ən yuxarıya əlavə et
+import { useNavigate } from 'react-router-dom';
 import './ProductIntro.css';
 
 function ProductIntro({
@@ -10,7 +12,9 @@ function ProductIntro({
   textColor,
   buttonVariant,
   isSticky,
+  to, // 2) isSticky-dən sonra əlavə et
 }) {
+  const navigate = useNavigate(); // 3) funksiyanın ilk sətri
   // Sticky olanda bölmə yuxarıda ilişib qalır, növbəti bölmə onun üstündən keçir
   const sectionClass = isSticky
     ? 'product-intro product-intro--sticky'
@@ -30,7 +34,13 @@ function ProductIntro({
         <h1 className="product-intro__title">{title}</h1>
         {/* Mətn yalnız verilibsə çıxır (sugarfree-də yoxdur) */}
         {text && <p className="product-intro__text">{text}</p>}
-        <button className={`btn btn--${buttonVariant}`}>Məhsula bax</button>
+        <button
+          className={`btn btn--${buttonVariant}`}
+          // klikləyəndə "to"-dakı səhifəyə keçir
+          onClick={() => to && navigate(to)}
+        >
+          Məhsula bax
+        </button>
       </div>
     </section>
   );

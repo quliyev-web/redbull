@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import './CanSlider.css';
-import originalCan from '../Images/redbull-energy-drink.jpg';
-import sugarfreeCan from '../Images/redbull-sugarfree.jpg';
-import blueCan from '../Images/redbull-blue.jpg';
-import apricotCan from '../Images/redbull-apricot.jpg';
-import yellowCan from '../Images/redbull-yellow.jpg';
+// ../../ = iki qovluq yuxarı: CanSlider → AllDrinks → components
+import originalCan from '../../Images/redbull-energy-drink.jpg';
+import sugarfreeCan from '../../Images/redbull-sugarfree.jpg';
+import blueCan from '../../Images/redbull-blue.jpg';
+import apricotCan from '../../Images/redbull-apricot.jpg';
+import yellowCan from '../../Images/redbull-yellow.jpg';
 
 // Bütün slaydların məlumatı: rəngləri, başlığı və öz bankası.
 // Slaydların sırası bankaların dairədəki sırasıdır
@@ -104,6 +105,17 @@ const SLOTS_COMPACT = {
   ],
 };
 
+// Mobil (500px və kiçik): ortada böyük banka, kənarlarda yarımçıq 2 banka
+const SLOTS_MOBILE = {
+  first: -2,
+  list: [
+    { left: -35, top: 62, height: 79, rotate: -6, opacity: 0 }, // -2 soldan kənar
+    { left: 10, top: 62, height: 79, rotate: -2, opacity: 1 }, // -1 sol
+    { left: 50, top: 50, height: 92, rotate: 0, opacity: 1 }, // 0 orta
+    { left: 90, top: 62, height: 79, rotate: 2, opacity: 1 }, // 1 sağ
+    { left: 135, top: 62, height: 79, rotate: 6, opacity: 0 }, // 2 sağdan kənar
+  ],
+};
 // Bankalar bu qədər piksel sürüşdürüləndə slayd dəyişir
 const SWIPE_THRESHOLD = 80;
 // Bu qədər piksel sürüşdürmə = bankaların tam bir addım hərəkəti
@@ -111,6 +123,8 @@ const DRAG_RANGE = 250;
 
 // Ekranın eninə görə hansı yerlər cədvəlinin istifadə olunacağını qaytarır
 function getSlotsForScreen() {
+  // Ən kiçik ekran birinci yoxlanılır, yoxsa 768px şərti onu da tutar
+  if (window.matchMedia('(max-width: 500px)').matches) return SLOTS_MOBILE;
   if (window.matchMedia('(max-width: 768px)').matches) return SLOTS_COMPACT;
   if (window.matchMedia('(max-width: 1024px)').matches) return SLOTS_MEDIUM;
   return SLOTS_WIDE;
@@ -183,6 +197,7 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
   // Ekran ölçüsü 768px və ya 1024px sərhədini keçəndə cədvəl yenilənir
   useEffect(() => {
     const queries = [
+      window.matchMedia('(max-width: 500px)'), // yeni: 500px sərhədi keçiləndə də yenilənsin
       window.matchMedia('(max-width: 768px)'),
       window.matchMedia('(max-width: 1024px)'),
     ];

@@ -1,7 +1,7 @@
 
 import React from 'react';
 import './App.css';
-
+import ClassicDrink from './pages/ClassicDrink';
 import Header from './components/Header/Header';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 
@@ -9,12 +9,13 @@ import { Route, Routes, BrowserRouter } from 'react-router-dom';
 import Account from './components/Account/Account';
 import Register from './components/Register/Register';
 
-import ProductIntro from './components/ProductIntro/ProductIntro';
-import CanSlider from './components/CanSlider/CanSlider';
-import IllustrationSlider from './components/IllustrationSlider/IllustrationSlider';
-import CompanyVideo from './components/CompanyVideo/CompanyVideo';
-import Sustainability from './components/Sustainability/Sustainability';
-import SupportCenter from './components/SupportCenter/SupportCenter';
+// "Bütün Red Bull Enerji İçkiləri" səhifəsinin komponentləri
+import ProductIntro from './components/AllDrinks/ProductIntro/ProductIntro';
+import CanSlider from './components/AllDrinks/CanSlider/CanSlider';
+import IllustrationSlider from './components/AllDrinks/IllustrationSlider/IllustrationSlider';
+import CompanyVideo from './components/AllDrinks/CompanyVideo/CompanyVideo';
+import Sustainability from './components/AllDrinks/Sustainability/Sustainability';
+import SupportCenter from './components/AllDrinks/SupportCenter/SupportCenter';
 
 import originalCan from './components/Images/redbull-energy-drink.jpg';
 import sugarfreeCan from './components/Images/redbull-sugarfree.jpg';
@@ -33,6 +34,7 @@ function Drinks() {
           textColor="#0a1a2f"
           buttonVariant="red"
           isSticky
+          to="/ickiler/klassik"
         />
 
         <ProductIntro
@@ -77,6 +79,7 @@ function App() {
         <Routes>
           {/* yalnız "Bütün Red Bull Enerji İçkiləri" linkinə klikləyəndə açılır */}
           <Route path="/ickiler" element={<Drinks />} />
+          <Route path="/ickiler/klassik" element={<ClassicDrink />} />
 
           {/* giriş və qeydiyyat səhifələri */}
           <Route path="/Account" element={<Account />} />

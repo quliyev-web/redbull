@@ -1,5 +1,5 @@
 import './Sustainability.css';
-import horseImage from '../Images/en.gif';
+import horseImage from '../../Images/en.gif';
 
 function Sustainability() {
   return (
