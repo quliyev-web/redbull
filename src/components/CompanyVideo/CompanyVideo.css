@@ -1,0 +1,83 @@
+/* Tünd göy fon: video kiçik olanda ətrafında bu rəng görünür */
+.company-video {
+  position: relative;
+  z-index: 2;
+  background-color: #00172b;
+  color: #ffffff;
+}
+
+.company-video .scroll-expand__stage {
+  background-color: #00172b;
+}
+
+/* Orijinaldakı kimi yazı bloku ekranın mərkəzindən bir az aşağıdadır */
+.company-video .scroll-expand__overlay {
+  padding-top: calc(6% + 52px);
+}
+
+.company-video__eyebrow {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Başlıq: 88px, eni 8em ilə məhdudlaşıb ki, orijinaldakı kimi 4 sətrə bölünsün */
+.company-video__title {
+  max-width: 8em;
+  margin: 0 auto 44px;
+  font-size: clamp(40px, 6.8vw, 88px);
+  font-weight: 600;
+  line-height: 0.98;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* "Şirkət haqqında" düyməsi: 185x48px */
+.company-video__button {
+  height: 48px;
+  padding: 0 35px;
+  font-size: 16px;
+  line-height: 48px;
+}
+
+/* Laptop 1024px: başlıq 79px və 3 sətir
+   ("1987-ci ildən insanları / və ideyaları / qanadlandırırııq"), yazı ortada */
+@media (max-width: 1024px) {
+  .company-video .scroll-expand__overlay {
+    padding-top: 6%;
+  }
+
+  .company-video__title {
+    max-width: 790px;
+    font-size: clamp(36px, 7.7vw, 79px);
+    line-height: 1.01;
+  }
+}
+
+/* Tablet 768px */
+@media (max-width: 768px) {
+  .company-video .scroll-expand__overlay {
+    padding: 6% 8px;
+  }
+
+  .company-video__title {
+    max-width: none;
+    margin-bottom: 44px;
+    font-size: clamp(36px, 8.3vw, 64px);
+    line-height: 0.98;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .company-video__title {
+    margin-bottom: 24px;
+  }
+
+  .company-video__button {
+    height: 44px;
+    padding: 0 28px;
+    font-size: 15px;
+    line-height: 44px;
+  }
+}

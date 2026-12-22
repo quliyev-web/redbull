@@ -1,0 +1,203 @@
+.illustration-section {
+  position: relative;
+  z-index: 2;
+  padding: 40px 5vw;
+  background-color: #f8f8f8;
+}
+
+/* Kart: slaydların görünən pəncərəsi, kənara çıxan hissələr gizlənir */
+.illustration-slider {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background-color: #ffffff;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  /* Üfüqi hərəkəti biz idarə edirik, şaquli scroll işləməyə davam edir */
+  touch-action: pan-y;
+}
+
+.illustration-slider:active {
+  cursor: grabbing;
+}
+
+/* Bütün slaydlar yan-yana durur */
+.illustration-slider__track {
+  display: flex;
+  width: 100%;
+}
+
+.illustration-slider__slide {
+  position: relative;
+  flex: 0 0 100%;
+}
+
+.illustration-slider__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  /* Hadisələri şəkil yox, kart alsın (şəkil öz-özünə sürüşməsin) */
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Yazı şəklin üstündə, yuxarıda mərkəzdədir.
+   Arxasındakı ağ yumşaq fon şəkli solğunlaşdırır ki, yazı oxunsun */
+.illustration-slider__content {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(436px, 88%);
+  padding-top: 26px;
+  text-align: center;
+  color: #000f1e;
+}
+
+.illustration-slider__content::before {
+  content: '';
+  position: absolute;
+  inset: 24px 4px 2px;
+  z-index: -1;
+  border-radius: 40px;
+  background-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 24px 16px rgba(255, 255, 255, 0.65);
+}
+
+.illustration-slider__title {
+  margin: 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 41px;
+  /* Başlıqdakı \n yeni sətir kimi göstərilir */
+  white-space: pre-line;
+}
+
+.illustration-slider__text {
+  margin: 17px 0 16px;
+  font-size: 17px;
+  line-height: 25px;
+}
+
+/* "Ətraflı" düyməsi: 72x36px, orijinal ölçüdə */
+.illustration-slider__button {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 36px;
+}
+
+/* Ox düymələri: ağ dairə, nazik boz haşiyə */
+.illustration-slider__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  transform: translateY(-50%);
+  border: 1px solid #ccd0d2;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #000f1e;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.illustration-slider__arrow:hover {
+  background-color: #f0f1f2;
+}
+
+.illustration-slider__arrow--prev {
+  left: 16px;
+}
+
+.illustration-slider__arrow--next {
+  right: 16px;
+}
+
+/* Yalnız ekran oxuyucu üçündür, ekranda görünmür */
+.illustration-slider__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Laptop 1024px: kənarlardan 64px boşluq, başlıq 32px, mətn 17px qalır */
+@media (max-width: 1024px) {
+  .illustration-section {
+    padding: 64px;
+  }
+
+  .illustration-slider__title {
+    font-size: 32px;
+    line-height: 39px;
+  }
+}
+
+/* Tablet 768px: kart hündürləşir, şəkil kənarlardan kəsilir */
+@media (max-width: 768px) {
+  .illustration-section {
+    padding: 40px;
+  }
+
+  .illustration-slider__image {
+    min-height: 520px;
+  }
+
+  .illustration-slider__content {
+    width: min(310px, 88%);
+  }
+
+  .illustration-slider__title {
+    font-size: 31px;
+    line-height: 36px;
+  }
+
+  .illustration-slider__arrow {
+    display: none;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .illustration-section {
+    padding: 24px 12px;
+  }
+
+  .illustration-slider__image {
+    min-height: 580px;
+  }
+
+  .illustration-slider__content {
+    padding-top: 22px;
+  }
+
+  .illustration-slider__title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .illustration-slider__text {
+    margin: 12px 0 14px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .illustration-slider__arrow--prev {
+    left: 8px;
+  }
+
+  .illustration-slider__arrow--next {
+    right: 8px;
+  }
+}

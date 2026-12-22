@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  font-family: 'Outfit', sans-serif;
+  color: #0a1a2f;
+}
+
+/* Ortaq düymə üslubu */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+/* Hover: düymənin rəngi bir az tündləşir (#f3002d -> #d9002b) */
+.btn:hover {
+  filter: brightness(0.9);
+}
+
+.btn--red {
+  background-color: #f3002d;
+  color: #ffffff;
+}
+
+.btn--white {
+  background-color: #ffffff;
+  color: #0a1a2f;
+}
+
+/* Hero və sugarfree bölməsinin ortaq qutusu */
+.intro-stack {
+  position: relative;
+}
