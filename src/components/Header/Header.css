@@ -642,6 +642,20 @@
   }
 }
 
+/* ===== Sağ tərəf sürüşəndə sol linklər yerində qalır (yalnız 769px və böyük) ===== */
+@media screen and (min-width: 769px) {
+  .side-left {
+    position: sticky;
+    top: 0;
+    max-height: calc(100vh - 130px);   /* linklər ekrana sığmasa, sol tərəf özü sürüşür */
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-left: 15px;                /* linkin hover fonu soldan kəsilməsin */
+    margin-left: -15px;
+    box-sizing: content-box;
+  }
+}
+
 /* ===== Planşet/mobil yan menyu (768px və kiçik) =====
    redbull.com kimi: əvvəl linklər (bütün ekran), aşağı sürüşdürəndə içkilər. */
 @media screen and (max-width: 768px) {
@@ -682,4 +696,88 @@
     rgba(11, 30, 58, 0.55) 50%,
     rgba(11, 30, 58, 0) 100%
   );
+}
+
+
+/* ===== Ölkə zolağı: başqa ölkə seçiləndə saytın yuxarısında çıxır ===== */
+.country-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 52px;
+  padding: 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #001c39;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.country-bar img {
+  width: 18px;
+  height: 13px;
+  margin: 0 2px;
+  vertical-align: -1px;
+}
+
+.country-bar a {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  text-decoration: none;
+}
+
+.country-bar a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.country-bar button {
+  position: absolute;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* zolaq açıq olanda header və yan menyu onun altından başlayır */
+.country-bar + .Header {
+  top: 52px;
+}
+
+.country-bar + .Header .side-menu {
+  top: 52px;
+  height: calc(100vh - 52px);
+}
+
+@media screen and (min-width: 769px) {
+  .country-bar + .Header .side-left {
+    max-height: calc(100vh - 182px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .country-bar {
+    padding: 0 56px 0 15px;
+    font-size: 13px;
+  }
+
+  .country-bar button {
+    right: 12px;
+  }
 }

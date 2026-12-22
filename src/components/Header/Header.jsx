@@ -6,6 +6,7 @@ import { LuUser } from "react-icons/lu";
 import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 import logo from "../Images/redbul.svg";
+import aze from "../Images/aze.svg";
 import SideRedbull from "../SideRedbull/SideRedbull";
 
 function Header() {
@@ -13,13 +14,35 @@ function Header() {
   const [clicked, setClicked] = useState(null);
   const [hovered, setHovered] = useState(null);
   const [sideOpen, setSideOpen] = useState("drinks");
+  const [countryBar, setCountryBar] = useState(sessionStorage.getItem("countryBar") === "1");
   const location = useLocation();
+
+  // zolağı yadda saxlayır ki, redbull.com-dan "Geri" ilə qayıdanda da görünsün
+  const changeCountryBar = (show) => {
+    setCountryBar(show);
+    if (show) sessionStorage.setItem("countryBar", "1");
+    else sessionStorage.removeItem("countryBar");
+  };
 
   if (location.pathname === "/Account" || location.pathname === "/qeydiyyat") {
     return null;
   }
 
   return (
+    <>
+    {/* başqa ölkə seçiləndə yuxarıda çıxan zolaq */}
+    {countryBar && (
+      <div className="country-bar">
+        <p>
+          Azərbaycan <img src={aze} alt="" /> məzmununu görmək istəyirsən?
+        </p>
+        <a href="/" onClick={() => changeCountryBar(false)}>Davam et</a>
+        <button type="button" aria-label="Bağla" onClick={() => changeCountryBar(false)}>
+          <IoClose />
+        </button>
+      </div>
+    )}
+
     <div className={menuOpen ? "Header menu-open" : "Header"}>
       <div className="hd-container">
 
@@ -87,10 +110,10 @@ function Header() {
                   </button>
 
                   <div className={clicked === "tv" || hovered === "tv" ? "drop-menu tv-menu show" : "drop-menu tv-menu"}>
-                    <NavLink to="https://www.redbull.tv/tr_TR" className="drop-link" onClick={() => setClicked(null)}>Kəşf et</NavLink>
-                    <NavLink to="https://www.redbull.tv/az_AZ/epg" className="drop-link" onClick={() => setClicked(null)}>Hazırda efirdə</NavLink>
-                    <NavLink to="https://www.redbull.tv/az_AZ/events" className="drop-link" onClick={() => setClicked(null)}>Canlı tədbirlər</NavLink>
-                    <NavLink to="https://www.redbull.tv/az_AZ/partner-channel/rrn:content:tv-partner-channels:7bbfd0ef-86fd-40fd-be46-f245c351b77a" className="drop-link" onClick={() => setClicked(null)}>Premier Padel</NavLink>
+                    <a href="https://www.redbull.tv/tr_TR" target="_blank" rel="noreferrer" className="drop-link" onClick={() => setClicked(null)}>Kəşf et</a>
+                    <a href="https://www.redbull.tv/az_AZ/epg" target="_blank" rel="noreferrer" className="drop-link" onClick={() => setClicked(null)}>Hazırda efirdə</a>
+                    <a href="https://www.redbull.tv/az_AZ/events" target="_blank" rel="noreferrer" className="drop-link" onClick={() => setClicked(null)}>Canlı tədbirlər</a>
+                    <a href="https://www.redbull.tv/az_AZ/partner-channel/rrn:content:tv-partner-channels:7bbfd0ef-86fd-40fd-be46-f245c351b77a" target="_blank" rel="noreferrer" className="drop-link" onClick={() => setClicked(null)}>Premier Padel</a>
                   </div>
                 </div>
               </li>
@@ -146,12 +169,13 @@ function Header() {
           </div>
 
           <div className="side-right">
-            <SideRedbull setMenuOpen={setMenuOpen} />
+            <SideRedbull setMenuOpen={setMenuOpen} setCountryBar={changeCountryBar} />
           </div>
         </div>
       )}
 
     </div>
+    </>
   );
 }
 
