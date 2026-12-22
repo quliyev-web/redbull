@@ -5,8 +5,6 @@ import './App.css';
 import Header from './components/Header/Header';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 
-import Icki from './pages/Icki';
-import IckiList from './pages/IckiList';
 
 import Account from './components/Account/Account';
 import Register from './components/Register/Register';
@@ -77,17 +75,10 @@ function App() {
         <Header />
 
         <Routes>
-          {/* ana səhifə: hələlik sənin Drinks səhifəni göstərir */}
-          <Route path="/" element={<Drinks />} />
+          {/* yalnız "Bütün Red Bull Enerji İçkiləri" linkinə klikləyəndə açılır */}
           <Route path="/ickiler" element={<Drinks />} />
 
-          {/* yalnız çeşidlər: Blue, Apricot, Yellow */}
-          <Route path="/ickiler/cesidler" element={<IckiList title="Red Bull Çeşidlər" onlyEditions />} />
-
-          {/* :id = ünvanın dəyişən hissəsi, məsələn blue və ya klassik */}
-          <Route path="/ickiler/cesidler/:id" element={<Icki />} />
-          <Route path="/ickiler/:id" element={<Icki />} />
-
+          {/* giriş və qeydiyyat səhifələri */}
           <Route path="/Account" element={<Account />} />
           <Route path="/qeydiyyat" element={<Register />} />
         </Routes>
