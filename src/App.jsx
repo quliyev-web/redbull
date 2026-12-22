@@ -5,6 +5,7 @@ import './App.css';
 import Header from './components/Header/Header';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 
+
 import Account from './components/Account/Account';
 import Register from './components/Register/Register';
 
@@ -74,7 +75,10 @@ function App() {
         <Header />
 
         <Routes>
+          {/* yalnız "Bütün Red Bull Enerji İçkiləri" linkinə klikləyəndə açılır */}
           <Route path="/ickiler" element={<Drinks />} />
+
+          {/* giriş və qeydiyyat səhifələri */}
           <Route path="/Account" element={<Account />} />
           <Route path="/qeydiyyat" element={<Register />} />
         </Routes>
