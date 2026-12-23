@@ -242,6 +242,30 @@
   transition: background 0.3s ease;
 }
 
+/* 2 və 3-cü kart: NavLink kartın çölündədir */
+.etrafli-nav {
+  display: block;
+  min-width: 0;
+  text-decoration: none;
+}
+
+/* qalan kartlar: link kartın içini tam tutur ki, hər yerinə klikləmək olsun */
+.etrafli-card:has(> .etrafli-link) {
+  padding: 0;
+}
+
+.etrafli-link {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18% 12px 30px;
+  text-decoration: none;
+}
+
 .etrafli-img {
   width: 72%;
   aspect-ratio: 8 / 11;
@@ -281,6 +305,15 @@
 /* yazısı olan kartda loqo yazıya yer verir */
 .etrafli-card:hover:has(p) .etrafli-img {
   aspect-ratio: 1 / 1.05;
+}
+
+/* oxlar yalnız planşetdə görünür */
+.etrafli-wrap {
+  position: relative;
+}
+
+.etrafli-arrow {
+  display: none;
 }
 
 .country-select {
@@ -476,13 +509,59 @@
     bottom: 30px;
   }
 
-  .etrafli-box {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+  /* "daha ətraflı": ölçülər redbull.com ilə eynidir (kart 225 x 337px).
+     1 kart tam, 2-cinin yarısı görünür, sürüşəndə həmişə bu vəziyyətdə dayanır */
+  .etrafli-head {
+    margin-bottom: 20px;
+    padding-left: 5px;
   }
 
-  .etrafli-card {
-    padding-bottom: 20px;
+  .etrafli-head h2 {
+    line-height: 28px;
+    max-width: 250px;   /* "daha ətraflı" həmişə alt sətrə düşür */
+  }
+
+  .etrafli-box {
+    display: flex;
+    gap: 12px;
+    margin: 0 -18px 0 -15px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+  }
+
+  .etrafli-box > * {
+    flex: 0 0 225px;
+    scroll-snap-align: start;
+  }
+
+  .etrafli-card,
+  .etrafli-link {
+    padding: 66px 12px 32px;
+  }
+
+  .etrafli-img,
+  .etrafli-card:hover:has(p) .etrafli-img {
+    flex: 1 1 0;
+    width: 130px;
+    aspect-ratio: auto;
+    margin-bottom: 65px;
+  }
+
+  .etrafli-text p {
+    display: block;
+  }
+
+  .etrafli-text p br {
+    display: none;
+  }
+
+  .country-select {
+    width: calc(100% + 1px);
+    max-width: none;
+    margin-left: 1px;
   }
 }
 
@@ -498,5 +577,98 @@
 
   .interest-imgs {
     scroll-snap-align: start;
+  }
+}
+
+/* Laptop və planşet: ölkə seçimi kartlardan bir az aralı */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .country-select {
+    margin-top: 56px;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .etrafli-head h2 {
+    font-size: 22px;
+  }
+}
+
+/* Planşet: "daha ətraflı" kartları 2-2 görünür, sağa-sola sürüşür, yazılar həmişə açıqdır */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .etrafli-head {
+    margin-top: 56px;
+    margin-bottom: 20px;
+  }
+
+  /* 42px və 40px = yan menyunun sol və sağ boşluğu: kartlar ekranın kənarına çatır */
+  .etrafli-box {
+    display: flex;
+    margin: 0 -40px 0 -42px;
+    padding: 0 40px 0 42px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 42px;
+  }
+
+  .etrafli-box > * {
+    flex: 0 0 calc((100% - 20px) / 2);
+    scroll-snap-align: start;
+  }
+
+  .etrafli-card,
+  .etrafli-link {
+    padding: 11% 24px 16%;
+  }
+
+  .etrafli-img,
+  .etrafli-card:hover:has(p) .etrafli-img {
+    width: 65%;
+    aspect-ratio: 8 / 11;
+  }
+
+  .etrafli-text h3 {
+    font-size: clamp(18px, 3.6vw, 28px);
+  }
+
+  .etrafli-text p {
+    display: block;
+    margin-top: 16px;
+    font-size: clamp(13px, 2.1vw, 16px);
+  }
+
+  .etrafli-text p br {
+    display: none;
+  }
+
+  .etrafli-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: white;
+    color: black;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .etrafli-arrow:active {
+    background: #a8e4f2;
+  }
+
+  .etrafli-arrow.left {
+    left: -42px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .etrafli-arrow.right {
+    right: -40px;
+    border-radius: 8px 0 0 8px;
   }
 }

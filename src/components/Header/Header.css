@@ -554,7 +554,8 @@
   }
 
   .side-menu {
-    padding: 70px 18px 100px 15px;  /* sol 15px = X düyməsinin sol kənarı (redbull.com mobil kimi) */
+    height: 100dvh;
+    padding: 70px 18px 32px 15px;  /* sol 15px = X düyməsinin sol kənarı (redbull.com mobil kimi) */
   }
 
   .side-left {
