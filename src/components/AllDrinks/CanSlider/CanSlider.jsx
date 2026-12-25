@@ -1,5 +1,8 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './CanSlider.css';
+import FlavorMenu from '../FlavorMenu/FlavorMenu';
+
 // ../../ = iki qovluq yuxarı: CanSlider → AllDrinks → components
 import originalCan from '../../Images/redbull-energy-drink.jpg';
 import sugarfreeCan from '../../Images/redbull-sugarfree.jpg';
@@ -19,6 +22,7 @@ const allSlides = [
     primaryColor: '#ffffff',
     secondaryBg: '#6b6e72',
     can: originalCan,
+    to: '/ickiler/klassik',
   },
   {
     id: 'sugarfree',
@@ -29,6 +33,7 @@ const allSlides = [
     primaryColor: '#0a1a2f',
     secondaryBg: '#0a4a63',
     can: sugarfreeCan,
+    to: '/ickiler/sekersiz',
   },
   {
     id: 'blue',
@@ -39,6 +44,7 @@ const allSlides = [
     primaryColor: '#0a1a2f',
     secondaryBg: '#0a4f6e',
     can: blueCan,
+    to: '/ickiler/cesidler/blue',
   },
   {
     id: 'apricot',
@@ -49,6 +55,7 @@ const allSlides = [
     primaryColor: '#0a1a2f',
     secondaryBg: '#5a3510',
     can: apricotCan,
+    to: '/ickiler/cesidler/apricot',
   },
   {
     id: 'yellow',
@@ -59,6 +66,7 @@ const allSlides = [
     primaryColor: '#0a1a2f',
     secondaryBg: '#5c4a00',
     can: yellowCan,
+    to: '/ickiler/cesidler/yellow',
   },
 ];
 // Bankanın dairədəki yeri (offset): 0 = öndə (aktiv banka).
@@ -210,7 +218,16 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
   }, []);
 
   const activeSlide = slides[activeIndex];
+  // "Məhsula bax": bankanın öz səhifəsinə keçir
+  const navigate = useNavigate();
+  const openProduct = (path) => {
+    navigate(path);
+    window.scrollTo(0, 0);
+  };
 
+  // "Özünə uyğun dadı seç": sağdan açılan menyu
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
   // Sonrakı slayd, sonuncudan sonra yenidən birinciyə qayıdır
   const goNext = () => {
     setRingIndex((prev) => (prev + 1) % ringSlides.length);
@@ -285,6 +302,7 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
                     backgroundColor: slide.primaryBg,
                     color: slide.primaryColor,
                   }}
+                  onClick={() => openProduct(slide.to)}
                 >
                   Məhsula bax
                 </button>
@@ -292,6 +310,7 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
                   className="btn"
                   tabIndex={isActive ? 0 : -1}
                   style={{ backgroundColor: slide.secondaryBg, color: '#fff' }}
+                  onClick={() => setIsMenuOpen(true)}
                 >
                   Özünə uyğun dadı seç
                 </button>
@@ -361,6 +380,7 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
           ›
         </button>
       </div>
+      <FlavorMenu isOpen={isMenuOpen} onClose={closeMenu} />
     </section>
   );
 }
