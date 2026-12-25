@@ -17,6 +17,17 @@
   height: 10vh;
   z-index: 3;
   background: linear-gradient(rgba(0, 0, 0, 0.6), transparent);
+  transition: transform 0.3s ease;
+}
+
+/* aşağı scroll: header yuxarı qalxıb itir */
+.Header.hd-hidden {
+  transform: translateY(-100%);
+}
+
+/* səhifənin başından aşağıda: tünd fon */
+.Header.hd-solid {
+  background: #04162a;
 }
 
 .hd-container {

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./Header.css";
 import { NavLink, useLocation } from "react-router-dom";
 import { PiDotsNineBold } from "react-icons/pi";
@@ -15,7 +15,40 @@ function Header() {
   const [hovered, setHovered] = useState(null);
   const [sideOpen, setSideOpen] = useState("drinks");
   const [countryBar, setCountryBar] = useState(sessionStorage.getItem("countryBar") === "1");
+  const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
   const location = useLocation();
+
+  // aşağı scroll edəndə header yuxarı qalxıb gizlənir, yuxarı scroll edəndə geri düşür
+  useEffect(() => {
+    if (menuOpen) return;    // yan menyu açıqdırsa, header yerində qalır
+
+    let lastY = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const top = y < 300;   // səhifənin başı: header həmişə görünür və fonsuzdur
+
+      if (top) {
+        setHidden(false);
+      } else if (Math.abs(y - lastY) < 5) {
+        return;              // çox kiçik hərəkətləri saymırıq
+      } else if (y > lastY) {
+        setHidden(true);
+        setClicked(null);
+        setHovered(null);
+      } else {
+        setHidden(false);
+        setSolid(true);      // geri düşəndə tünd fonla gəlir
+      }
+
+      if (top) setSolid(false);
+      lastY = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [menuOpen]);
 
   // zolağı yadda saxlayır ki, redbull.com-dan "Geri" ilə qayıdanda da görünsün
   const changeCountryBar = (show) => {
@@ -26,6 +59,13 @@ function Header() {
 
   if (location.pathname === "/Account" || location.pathname === "/qeydiyyat") {
     return null;
+  }
+
+  let headerClass = "Header";
+  if (menuOpen) headerClass += " menu-open";
+  else {
+    if (hidden) headerClass += " hd-hidden";
+    if (solid) headerClass += " hd-solid";
   }
 
   return (
@@ -43,7 +83,7 @@ function Header() {
       </div>
     )}
 
-    <div className={menuOpen ? "Header menu-open" : "Header"}>
+    <div className={headerClass}>
       <div className="hd-container">
 
         <div className="hd-part-1">

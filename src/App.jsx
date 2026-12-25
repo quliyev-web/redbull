@@ -9,6 +9,11 @@ import { Route, Routes, BrowserRouter } from 'react-router-dom';
 
 import Account from './components/Account/Account';
 import Register from './components/Register/Register';
+import Music from './components/Maraqlar/Music/Music';
+import Fitnes from './components/Maraqlar/Fitnes/Fitnes';
+import Oyun from './components/Maraqlar/Oyunlar/Oyun';
+import Soccer from './components/Maraqlar/Soccer/Soccer';
+import Formula from './components/Maraqlar/F1/Formula';
 
 // "Bütün Red Bull Enerji İçkiləri" səhifəsinin komponentləri
 import ProductIntro from './components/AllDrinks/ProductIntro/ProductIntro';
@@ -88,6 +93,13 @@ function App() {
           {/* giriş və qeydiyyat səhifələri */}
           <Route path="/Account" element={<Account />} />
           <Route path="/qeydiyyat" element={<Register />} />
+
+          {/* maraqlar səhifələri */}
+          <Route path="/maraqlar/musiqi" element={<Music />} />
+          <Route path="/maraqlar/fitnes" element={<Fitnes />} />
+          <Route path="/maraqlar/oyunlar" element={<Oyun />} />
+          <Route path="/maraqlar/futbol" element={<Soccer />} />
+          <Route path="/maraqlar/f1" element={<Formula />} />
         </Routes>
       </div>
     </BrowserRouter>

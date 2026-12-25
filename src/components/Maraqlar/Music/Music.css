@@ -1,0 +1,633 @@
+/* ===== Musiqi səhifəsi ===== */
+.music {
+  min-height: 100vh;
+  padding-bottom: 48px;
+  background: #f8f8f8;
+}
+
+/* banner */
+.music-banner {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  background: #021528;
+}
+
+.music-banner-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.music-title {
+  position: absolute;
+  z-index: 1;
+  top: 200px;
+  left: 64px;
+  margin: 0;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+/* böyük kart: bannerin üstünə 136px çıxır */
+.music-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  height: max(692px, calc((100vw - 128px) * 0.497));   /* ən azı 692px, geniş ekranda böyüyür */
+  margin: -136px 64px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000d1c;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  color: #fff;
+  text-decoration: none;
+}
+
+.music-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  transition: transform 0.5s ease;
+}
+
+/* soldan tünd kölgə, yazılar oxunsun deyə */
+.music-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 13, 28, 0.8), rgba(0, 13, 28, 0) 55%);
+}
+
+.music-card-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 64px 52px;
+}
+
+.music-card-title {
+  max-width: 500px;
+  margin: 0 0 16px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 45px;
+}
+
+.music-card-text {
+  max-width: 620px;
+  margin: 0 0 44px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.music-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.music-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 20px;
+  background: #db0a40;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s ease;
+}
+
+.music-card-meta {
+  color: #a7afb7;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ===== "Daha çox hekayə oxu" karuseli ===== */
+.music-more {
+  margin-top: 114px;
+}
+
+.music-more-title {
+  margin: 0 64px 44px;
+  color: #000814;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.music-slider {
+  position: relative;
+}
+
+.music-list {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  padding: 0 64px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 64px;
+  scrollbar-width: none;
+}
+
+.music-list::-webkit-scrollbar {
+  display: none;
+}
+
+.music-story {
+  flex: 0 0 calc((100% - 72px) / 4);   /* ekranda 4 kart */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  text-decoration: none;
+}
+
+.music-story-img {
+  aspect-ratio: 7 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.music-story-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.music-story-tag {
+  margin-top: 14px;
+  color: #666a6e;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+}
+
+.music-story h3 {
+  margin: 6px 0 8px;
+  color: #000814;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.music-story p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0 0 11px;
+  color: #666a6e;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.music-story-time {
+  color: #666a6e;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+/* oxlar: mouse karuselin üstünə gələndə görünür */
+.music-arrow {
+  position: absolute;
+  top: 136px;
+  z-index: 1;
+  width: 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  color: #000814;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s, background 0.2s ease;
+}
+
+.music-prev {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.music-next {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+/* ===== Növbəti hekayə ===== */
+.music-next-story {
+  display: grid;
+  grid-template-columns: 802fr 534fr;
+  gap: 56px;
+  margin: 80px 64px 0;
+}
+
+.music-next-img {
+  display: block;
+  width: 100%;
+  min-height: 476px;
+  aspect-ratio: 802 / 476;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.music-next-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.music-next-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+}
+
+.music-next-label {
+  position: relative;
+  padding-left: 15px;
+  color: #000814;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.music-next-label::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 3px;
+  height: 12px;
+  background: #c90040;
+}
+
+.music-next-content h2 {
+  margin: 0 0 16px;
+  color: #000814;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 45px;
+}
+
+.music-next-content p {
+  margin: 0;
+  color: #666a6e;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+@media screen and (hover: hover) {
+  /* mouse kartın üstünə gələndə şəkil yavaş böyüyür */
+  .music-card:hover .music-card-img {
+    transform: scale(1.05);
+  }
+
+  /* rəng yalnız düymənin öz üstünə gələndə tündləşir */
+  .music-card-btn:hover {
+    background: #c90040;
+  }
+
+  /* karusel: şəkil böyüyür, oxlar görünür */
+  .music-story:hover img {
+    transform: scale(1.05);
+  }
+
+  .music-slider:hover .music-arrow:not(.off) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .music-arrow:hover {
+    background: #e5e5e5;
+  }
+}
+
+/* laptop */
+@media screen and (max-width: 1024px) {
+  /* banner: şəkil hər ölçüdə eyni kadrda qalır */
+  .music-banner {
+    background: #04162a;
+  }
+
+  .music-banner-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    transform: translateY(-9.8%);
+  }
+
+  /* şəkil aşağıya doğru tünd rəngə keçir */
+  .music-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(4, 22, 42, 0) 13%, #04162a 70%);
+  }
+
+  .music-card-content {
+    padding: 0 40px 40px;
+  }
+
+  .music-card-title {
+    font-size: 38px;
+    line-height: 43px;
+  }
+
+  .music-card-text {
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  .music-story {
+    flex-basis: calc((100% - 48px) / 3);   /* 3 kart */
+  }
+
+  /* şəkil təxminən kvadrat, yazı sağda */
+  .music-next-story {
+    grid-template-columns: 512fr 348fr;
+    gap: 36px;
+  }
+
+  .music-next-img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .music-next-content {
+    gap: 16px;
+  }
+
+  .music-next-content h2 {
+    font-size: clamp(28px, 3.7vw, 38px);
+    line-height: 1.13;
+  }
+}
+
+/* laptop və planşetdə oxlar həmişə görünür, o tərəfdə kart qalmayanda gizlənir */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .music-arrow:not(.off) {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* planşet */
+@media screen and (max-width: 768px) {
+  .music-banner {
+    height: 388px;
+  }
+
+  .music-banner-img {
+    left: -2.85%;
+    width: max(105.7%, 625px);
+    transform: translateY(-13.2%);
+  }
+
+  .music-title {
+    top: 158px;
+    left: 40px;
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .music-card {
+    margin: -120px 40px 0;
+  }
+
+  .music-card-title,
+  .music-next-content h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .music-card-text {
+    max-width: 540px;
+  }
+
+  /* dar ekranda kölgə aşağıdan gəlir */
+  .music-card::after {
+    background: linear-gradient(to top, rgba(0, 13, 28, 0.95) 5%, rgba(0, 13, 28, 0) 75%);
+  }
+
+  .music-more {
+    margin-top: 116px;
+  }
+
+  .music-more-title {
+    margin: 0 40px 32px;
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .music-list {
+    gap: 20px;
+    padding: 0 40px;
+    scroll-padding: 0 40px;
+  }
+
+  .music-story {
+    flex-basis: calc((100% - 20px) / 2);   /* 2 kart */
+  }
+
+  /* şəkil üstdə, yazı altda */
+  .music-next-story {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin: 80px 40px 0;
+  }
+
+  .music-next-img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 5 / 3;
+  }
+
+  .music-next-content {
+    gap: 20px;
+    padding: 0;
+  }
+
+  .music-next-content h2 {
+    max-width: 640px;
+  }
+
+  .music-next-content .music-card-bottom {
+    margin-top: 20px;
+  }
+}
+
+/* telefon */
+@media screen and (max-width: 480px) {
+  .music {
+    padding-bottom: 24px;
+  }
+
+  .music-banner {
+    height: 383px;
+  }
+
+  .music-banner-img {
+    left: -21px;
+    width: 524px;
+    transform: none;
+  }
+
+  .music-title {
+    top: 159px;
+    left: 16px;
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  /* böyük kart: yazılar ortada, mətn yoxdur */
+  .music-card {
+    height: 492px;
+    min-height: 0;
+    margin: -120px 16px 0;
+  }
+
+  .music-card-content {
+    width: 100%;
+    padding: 0 16px 44px;
+    text-align: center;
+  }
+
+  .music-card-title {
+    max-width: 320px;
+    margin: 0 auto 16px;
+    font-size: clamp(22px, 6.9vw, 26px);
+    line-height: 30px;
+  }
+
+  .music-card-text {
+    display: none;
+  }
+
+  .music-card-bottom {
+    flex-direction: column-reverse;   /* əvvəl "Musiqi · 11 Min", sonra düymə */
+    gap: 26px;
+  }
+
+  .music-card-meta {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* karusel yoxdur: kartlar alt-alta düzülür */
+  .music-more {
+    margin-top: 76px;
+  }
+
+  .music-more-title {
+    margin: 0 16px 28px;
+    font-size: 25px;
+  }
+
+  .music-list {
+    flex-direction: column;
+    padding: 0 16px;
+    overflow: visible;
+  }
+
+  .music-arrow {
+    display: none;
+  }
+
+  /* solda şəkil, sağda ad və "dəq. oxu" */
+  .music-story {
+    flex: none;
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 16px;
+  }
+
+  .music-story-img {
+    grid-row: 1 / 5;
+    height: 92px;
+    aspect-ratio: auto;
+    border-radius: 4px;
+  }
+
+  .music-story-img > img {
+    width: 108px;
+    height: 112px;
+    margin: -10px 0 0 -10px;
+    object-position: 45% center;
+  }
+
+  .music-story-tag,
+  .music-story p {
+    display: none;
+  }
+
+  .music-story h3 {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 0 4px;
+    font-size: 13.3px;
+    font-weight: 500;
+    line-height: 19px;
+  }
+
+  .music-story .music-story-time {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  /* növbəti hekayə: düymə yoxdur, şəklə klikləyəndə açılır */
+  .music-next-story {
+    gap: 24px;
+    margin: 76px 16px 0;
+  }
+
+  .music-next-content {
+    gap: 12px;
+  }
+
+  .music-next-content h2 {
+    margin-bottom: 12px;
+    font-size: clamp(26px, 8.27vw, 31px);
+    line-height: 1.1;
+  }
+
+  .music-next-content .music-card-bottom {
+    align-items: flex-start;
+    margin-top: 4px;
+  }
+
+  .music-next-content .music-card-btn {
+    display: none;
+  }
+}

@@ -333,31 +333,31 @@ function SideRedbull({ setMenuOpen, setCountryBar }) {
         </div>
         <div className='interest-card-box'>
           <div className='interest-imgs'>
-            <NavLink to="/maraqlar/musiqi" className="interest-card" title="Music">
+            <NavLink to="/maraqlar/musiqi" className="interest-card" title="Music" onClick={() => setMenuOpen(false)}>
               <img className='int-img' src={maraq1} alt="Music" />
               <h3>Musiqi</h3>
             </NavLink>
           </div>
           <div className='interest-imgs'>
-            <NavLink to="/maraqlar/fitnes" className="interest-card" title="Fitnes Training">
+            <NavLink to="/maraqlar/fitnes" className="interest-card" title="Fitnes Training" onClick={() => setMenuOpen(false)}>
               <img className='int-img fitnes-img' src={maraq2} alt="Fitnes" />
               <h3>Fitnes</h3>
             </NavLink>
           </div>
           <div className='interest-imgs'>
-            <NavLink to="/maraqlar/oyunlar" className="interest-card" title="Games">
+            <NavLink to="/maraqlar/oyunlar" className="interest-card" title="Games" onClick={() => setMenuOpen(false)}>
               <img className='int-img' src={maraq3} alt="Games" />
               <h3>Oyunlar</h3>
             </NavLink>
           </div>
           <div className='interest-imgs'>
-            <NavLink to="/maraqlar/futbol" className="interest-card" title="Soccer">
+            <NavLink to="/maraqlar/futbol" className="interest-card" title="Soccer" onClick={() => setMenuOpen(false)}>
               <img className='int-img' src={maraq4} alt="Soccer" />
               <h3>Futbol</h3>
             </NavLink>
           </div>
           <div className='interest-imgs'>
-            <NavLink to="/maraqlar/f1" className="interest-card" title="Max Verstappen claimed a first home victory for Red Bull Racing">
+            <NavLink to="/maraqlar/f1" className="interest-card" title="Max Verstappen claimed a first home victory for Red Bull Racing" onClick={() => setMenuOpen(false)}>
               <img className='int-img' src={maraq5} alt="F1" />
               <h3>F1</h3>
             </NavLink>
