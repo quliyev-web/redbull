@@ -1,5 +1,4 @@
 import './ProductBenefits.css';
-// Müvəqqəti şəkil: orijinal illüstrasiyanı Images-ə atandan sonra yalnız bu yolu dəyiş
 import benefitsImage from '../../Images/BenefitsList.jpg';
 
 const benefits = [

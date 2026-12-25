@@ -43,26 +43,21 @@ function ProductFormula() {
   const isOpen = progress > 0.02;
 
   // Hər kartın nə qədər gəldiyi (0..1): kartlar növbə ilə gəlir
+  // Hər kartın nə qədər gəldiyi (0..1): biri bitən kimi növbəti başlayır
   const cardSteps = ingredients.map((_, index) => {
-    const start = 0.14 + index * 0.16;
-    return getStep(progress, start, start + 0.1);
+    const start = 0.22 + index * 0.15;
+    return getStep(progress, start, start + 0.15);
   });
 
   const getCardStyle = (index) => {
     const step = cardSteps[index];
-    // Bu kartın üstünə neçə kart gəlib: 0 = öndədir, 1 = bir kart arxada...
+    // Bu kartın üstünə neçə kart gəlib
     const depth = cardSteps
       .slice(index + 1)
       .reduce((sum, nextStep) => sum + nextStep, 0);
 
-    return {
-      // Üstünə 3 kart gələndə artıq görünmür
-      opacity: step * Math.min(1, Math.max(0, 3 - depth)),
-      // Kart aşağıdan qalxır, arxaya keçdikcə yuxarı sürüşür və daralır
-      transform: `translateY(${(1 - step) * 120 - depth * 16}px) scale(${
-        1 - depth * 0.06
-      })`,
-    };
+    // Hərəkəti və görünməni CSS edir, buradan yalnız rəqəmlər gedir
+    return { '--step': step, '--depth': depth };
   };
 
   return (

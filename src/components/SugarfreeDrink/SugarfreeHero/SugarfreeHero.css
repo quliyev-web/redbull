@@ -1,0 +1,146 @@
+.sugarfree-hero {
+  background-color: #0ca3d0;
+  color: #ffffff;
+}
+
+/* Banka bu qutudan hündürdür, hidden onun aşağısını kəsir */
+.sugarfree-hero__top {
+  position: relative;
+  height: 130vh;
+  overflow: hidden;
+}
+
+.sugarfree-hero__title-box {
+  position: absolute;
+  top: 47vh;
+  left: 8%;
+  width: 45%;
+  animation: sugarfree-title-in 0.8s ease 0.3s both;
+}
+
+/* Səhifə açılanda başlıq yumşaq görünür */
+@keyframes sugarfree-title-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sugarfree-hero__eyebrow {
+  margin: 0 0 26px;
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+/* 5em: "Sugarfree" ikinci sətrə düşür */
+.sugarfree-hero__title {
+  max-width: 5em;
+  margin: 0;
+  font-size: clamp(48px, 6.7vw, 110px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sugarfree-hero__can {
+  position: absolute;
+  top: 16vh;
+  left: 57.5%;
+  width: 29.6%;
+  height: auto;
+  filter: drop-shadow(30px 24px 22px rgba(0, 50, 80, 0.45));
+}
+
+/* Şəffaf ağ böyük yazı */
+.sugarfree-hero__word {
+  margin: 0;
+  padding: 7vw 0 5vw;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 19vw;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  /* Alçaq ekranda da yazı ilə banka arasında məsafə qalsın */
+  min-height: calc(753px - 50vh);
+}
+
+/* Laptop 1024px */
+@media (max-width: 1024px) {
+  .sugarfree-hero__top {
+    height: 892px;
+  }
+
+  .sugarfree-hero__title-box {
+    top: 325px;
+    left: 10.2%;
+  }
+
+  .sugarfree-hero__title {
+    font-size: 7.6vw;
+  }
+
+  .sugarfree-hero__can {
+    top: 110px;
+    left: 53.6%;
+    width: 37.6%;
+  }
+
+  .sugarfree-hero__word {
+    padding-top: 128px;
+  }
+}
+
+/* Tablet 768px: başlıq yuxarıda ortada, banka altında */
+@media (max-width: 768px) {
+  .sugarfree-hero__top {
+    height: auto;
+    padding: 86px 40px 0;
+    text-align: center;
+  }
+
+  .sugarfree-hero__title-box {
+    position: static;
+    width: 100%;
+  }
+
+  .sugarfree-hero__eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .sugarfree-hero__title {
+    margin: 0 auto;
+    font-size: 64px;
+  }
+
+  /* Bankanın yalnız yuxarı 540px-i görünür */
+  .sugarfree-hero__can {
+    position: static;
+    width: 221px;
+    height: 540px;
+    object-fit: cover;
+    object-position: top;
+    margin-top: 100px;
+  }
+
+  .sugarfree-hero__word {
+    min-height: 0;
+    padding: 100px 0 45px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .sugarfree-hero__top {
+    padding: 84px 24px 0;
+  }
+
+  .sugarfree-hero__title {
+    font-size: 48px;
+  }
+
+  .sugarfree-hero__word {
+    padding: 140px 0 80px;
+  }
+}
