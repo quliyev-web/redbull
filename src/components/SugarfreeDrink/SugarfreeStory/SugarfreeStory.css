@@ -1,10 +1,11 @@
 /* İki sütun: solda banka, sağda yazılar.
-   Fonun yuxarısı mavi, qalanı ağdır */
+   Fonun yuxarısı içkinin rəngində, qalanı ağdır.
+   --drink-color verilməsə, şəkərsizin mavisi işlənir */
 .sugarfree-story {
   display: grid;
   grid-template-columns: 50% 50%;
   background: linear-gradient(
-    #0ca3d0 calc(50vh - 37px),
+    var(--drink-color, #0ca3d0) calc(50vh - 37px),
     #ffffff calc(50vh - 37px)
   );
   color: #000f1e;
@@ -23,7 +24,7 @@
   clip-path: inset(-100vh -50vw 0 -50vw);
 }
 
-/* Mavi panel.
+/* Rəngli panel.
    --rise (0..1): 44vh aşağıdan ortaya qalxır
    --grow (0..1): 364x393px-dən ekranın sol yarısına qədər böyüyür */
 .sugarfree-story__panel {
@@ -33,7 +34,7 @@
   width: calc(364px + (100% - 364px) * var(--grow));
   height: calc(393px + (100vh - 393px) * var(--grow));
   border-radius: calc(12px * (1 - var(--grow)));
-  background-color: #0ca3d0;
+  background-color: var(--drink-color, #0ca3d0);
   transform: translate(-50%, calc(-50% + 44vh * (1 - var(--rise))));
 }
 
@@ -70,7 +71,7 @@
 }
 
 /* Qapaq: başda bankanın arxasındadır, is-open olanda yuxarı çıxır.
-   filter: gümüşü qapağı firuzəyi rəngə salır */
+   filter: şəkərsizdə gümüşü qapağı firuzəyi edir, çeşidlərdə gümüşü qalır */
 .sugarfree-story__cap {
   position: absolute;
   bottom: 100%;
@@ -78,7 +79,7 @@
   width: 31%;
   height: auto;
   opacity: 0;
-  filter: sepia(1) saturate(2.4) hue-rotate(140deg);
+  filter: var(--cap-filter, sepia(1) saturate(2.4) hue-rotate(140deg));
   transform: translate(-50%, 115%);
   transition: transform 0.35s ease-out, opacity 0.1s;
 }
@@ -142,7 +143,7 @@
 .sugarfree-story__intro {
   max-width: 500px;
   margin: 0 0 215px;
-  color: #ffffff;
+  color: var(--drink-text, #ffffff);
   font-size: 28px;
   line-height: 1.2;
 }
@@ -273,12 +274,12 @@
     padding: 0 40px;
   }
 
-  /* Mənfi margin: mavi fon ekranın kənarlarına qədər çatır */
+  /* Mənfi margin: rəngli fon ekranın kənarlarına qədər çatır */
   .sugarfree-story__intro {
     max-width: none;
     margin: 0 -40px 86px;
     padding: 0 40px 92px;
-    background-color: #0ca3d0;
+    background-color: var(--drink-color, #0ca3d0);
     font-size: 19px;
     line-height: 27px;
     text-align: center;
@@ -329,7 +330,7 @@
     margin-bottom: 0;
   }
 
-  /* Düymə bankadan sonra, mavi fonun üstündə yarımşəffaf ağdır */
+  /* Düymə bankadan sonra, rəngli fonun üstündə yarımşəffaf ağdır */
   .sugarfree-story__button {
     position: absolute;
     bottom: 42px;

@@ -1,12 +1,14 @@
 .sugarfree-hero {
-  background-color: #0ca3d0;
-  color: #ffffff;
+  background-color: var(--drink-color, #0ca3d0);
+  color: var(--drink-text, #ffffff);
 }
 
 /* Banka bu qutudan hündürdür, hidden onun aşağısını kəsir */
 .sugarfree-hero__top {
   position: relative;
   height: 130vh;
+  /* Çeşidlərdə rəngli fon, şəkərsizdə yoxdur */
+  background-image: var(--hero-art, none);
   overflow: hidden;
 }
 
@@ -35,9 +37,9 @@
   opacity: 0.6;
 }
 
-/* 5em: "Sugarfree" ikinci sətrə düşür */
+/* 6em: başlıq iki sətrə bölünür */
 .sugarfree-hero__title {
-  max-width: 5em;
+  max-width: 6em;
   margin: 0;
   font-size: clamp(48px, 6.7vw, 110px);
   font-weight: 700;
@@ -142,5 +144,28 @@
 
   .sugarfree-hero__word {
     padding: 140px 0 80px;
+  }
+}
+
+/* Çeşidlərin böyük yazısı: iki sətir, hərflərin içi rəngli keçidlə dolur.
+   Faylın sonunda durmalıdır ki, yuxarıdakı ölçüləri üstələsin */
+.sugarfree-hero__word--edition {
+  padding: 3vw 5.3vw 2.5vw;
+  background-image: var(--word-fill);
+  /* Fon yalnız hərflərin içində görünür, hərfin öz rəngi isə şəffafdır */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: var(--word-size);
+  line-height: 1;
+  text-align: left;
+  /* pre-line: mətndəki \n yeni sətir olur */
+  white-space: pre-line;
+}
+
+@media (max-width: 768px) {
+  .sugarfree-hero__word--edition {
+    padding: 70px 24px 50px;
+    text-align: center;
   }
 }

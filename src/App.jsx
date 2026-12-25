@@ -3,6 +3,7 @@ import React from 'react';
 import './App.css';
 import ClassicDrink from './pages/ClassicDrink';
 import SugarfreeDrink from './pages/SugarfreeDrink';
+import EditionDrink from './pages/EditionDrink';
 import Header from './components/Header/Header';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 
@@ -89,6 +90,7 @@ function App() {
           <Route path="/ickiler" element={<Drinks />} />
           <Route path="/ickiler/klassik" element={<ClassicDrink />} />
           <Route path="/ickiler/sekersiz" element={<SugarfreeDrink />} />
+          <Route path="/ickiler/cesidler/:editionId" element={<EditionDrink />} />
 
           {/* giriş və qeydiyyat səhifələri */}
           <Route path="/Account" element={<Account />} />
