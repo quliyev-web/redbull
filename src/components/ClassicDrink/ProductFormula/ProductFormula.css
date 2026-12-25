@@ -153,6 +153,7 @@
     font-size: 16px;
   }
 }
+
 /* Tablet 768px: yazılar, banka, kartlar və ən altda düymə */
 @media (max-width: 768px) {
   .product-formula {
@@ -220,6 +221,9 @@
 
   .product-formula__button {
     order: 3;
+    /* Qalxan kart düymənin üstünü örtməsin */
+    position: relative;
+    z-index: 3;
     margin-top: 40px;
   }
 }
@@ -263,10 +267,14 @@
 
   .product-formula__cards {
     max-width: 100%;
+    /* Kartlar bu qutunun aşağı kənarından çıxır, kənardakı hissə kəsilir */
+    clip-path: inset(-20px -20px -6px -20px);
   }
 
-  /* Mobildə arxadakı kartların kənarı görünmür, yeni kart yerindəcə görünür */
+  /* Telefonda yeni kart aşağıdan qalxıb köhnənin üstünü örtür.
+     115% = kartın öz hündürlüyündən bir az çox. Kart şəffaf olmur, yazılar qarışmır */
   .product-formula__card {
-    transform: none !important;
+    opacity: 1;
+    transform: translateY(calc(115% * (1 - var(--step))));
   }
 }

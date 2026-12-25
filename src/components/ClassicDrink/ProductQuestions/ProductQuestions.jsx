@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import './ProductQuestions.css';
 
-const questions = [
+const defaultQuestions = [
   {
     id: 1,
     question: 'Red Bull enerji içkisi hansı ölçülərdə mövcuddur?',
@@ -35,7 +35,7 @@ const questions = [
   },
 ];
 
-function ProductQuestions() {
+function ProductQuestions({ questions = defaultQuestions }) {
   // Hansı sualın seçildiyini saxlayırıq, başda birinci sual açıqdır
   const [activeId, setActiveId] = useState(1);
 

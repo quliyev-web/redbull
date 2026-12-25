@@ -2,6 +2,7 @@
 import React from 'react';
 import './App.css';
 import ClassicDrink from './pages/ClassicDrink';
+import SugarfreeDrink from './pages/SugarfreeDrink';
 import Header from './components/Header/Header';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 
@@ -19,6 +20,7 @@ import SupportCenter from './components/AllDrinks/SupportCenter/SupportCenter';
 
 import originalCan from './components/Images/redbull-energy-drink.jpg';
 import sugarfreeCan from './components/Images/redbull-sugarfree.jpg';
+
 
 function Drinks() {
   return (
@@ -45,6 +47,7 @@ function Drinks() {
           background="#009fe3"
           textColor="#ffffff"
           buttonVariant="white"
+          to="/ickiler/sekersiz"
         />
       </div>
 
@@ -80,6 +83,7 @@ function App() {
           {/* yalnız "Bütün Red Bull Enerji İçkiləri" linkinə klikləyəndə açılır */}
           <Route path="/ickiler" element={<Drinks />} />
           <Route path="/ickiler/klassik" element={<ClassicDrink />} />
+          <Route path="/ickiler/sekersiz" element={<SugarfreeDrink />} />
 
           {/* giriş və qeydiyyat səhifələri */}
           <Route path="/Account" element={<Account />} />
