@@ -1,0 +1,275 @@
+/* Yazı solda, şəkil sağda */
+.edition-row {
+  display: grid;
+  grid-template-columns: 1fr 43%;
+  column-gap: 8%;
+  align-items: center;
+  padding: 0 7% 127px;
+  background-color: #ffffff;
+  color: #000f1e;
+}
+
+/* Tərsi: şəkil solda, yazı sağda */
+.edition-row--reversed {
+  grid-template-columns: 43% 1fr;
+  column-gap: 12%;
+}
+
+/* order: -1 şəkli yazıdan əvvələ keçirir */
+.edition-row--reversed .edition-row__visual {
+  order: -1;
+}
+
+/* Bu tərəfdə yer dardır, yazı sağ boşluğa bir az çıxa bilir */
+.edition-row--reversed .edition-row__content {
+  margin-right: -60px;
+}
+
+.edition-row__eyebrow {
+  margin: 0 0 14px;
+  color: #5b6670;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.edition-row__title {
+  margin: 0 0 20px;
+  font-size: clamp(38px, 4.6vw, 76px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.edition-row__text {
+  margin: 0 0 38px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.edition-row__button {
+  padding: 15px 33px;
+  font-size: 16px;
+}
+
+/* 52px: panelin altından çıxan dar hissənin yeri */
+.edition-row__visual {
+  position: relative;
+  padding-bottom: 52px;
+}
+
+/* Panelin altındakı dar hissə: hər yandan 24px içəridədir.
+   768px-dən kiçik ekranda ikinci nöqtəyə basanda böyüyüb kart olur */
+.edition-row__card {
+  position: absolute;
+  right: 24px;
+  bottom: 0;
+  left: 24px;
+  height: 52px;
+  border-radius: 0 0 12px 12px;
+  background-color: var(--drink-color);
+  color: var(--drink-text);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* Bağlı olanda yazı və düymə görünmür, düyməyə basmaq da olmur */
+.edition-row__card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.edition-row__card-title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+
+.edition-row__card-button {
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 20px;
+  background-color: rgba(0, 15, 30, 0.65);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Nöqtələr yalnız 768px-dən kiçik ekranda görünür */
+.edition-row__dots {
+  display: none;
+}
+
+.edition-row__dot {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #bcc3ca;
+  cursor: pointer;
+  transition: background-color 0.4s ease;
+}
+
+.edition-row__dot--active {
+  background-color: #3a4f66;
+}
+
+/* hidden: yazının kənarları və bankanın aşağısı paneldə kəsilir */
+.edition-row__panel {
+  position: relative;
+  height: 532px;
+  border-radius: 12px;
+  background-color: var(--drink-color);
+  overflow: hidden;
+  transition: margin 0.4s ease;
+}
+
+/* Hərfin içi panelin rəngindədir, ona görə yalnız konturu görünür */
+.edition-row__line {
+  position: absolute;
+  top: 212px;
+  left: -400px;
+  margin: 0;
+  color: var(--drink-color);
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: pre;
+  /* Əvvəl kontur, sonra hərfin içi çəkilir: içi konturun yarısını örtür, 4px-dən 2px qalır */
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px var(--drink-text);
+}
+
+.edition-row__can {
+  position: absolute;
+  top: 83px;
+  left: 50%;
+  width: 231px;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .edition-row {
+    grid-template-columns: 1fr 49.6%;
+    column-gap: 24px;
+    padding: 0 10px 127px 40px;
+  }
+
+  .edition-row--reversed {
+    grid-template-columns: 49.6% 1fr;
+    column-gap: 7%;
+    padding: 0 40px 127px 10px;
+  }
+
+  .edition-row--reversed .edition-row__content {
+    margin-right: 0;
+  }
+
+  .edition-row__title {
+    max-width: 425px;
+    font-size: 54px;
+  }
+
+  .edition-row__text {
+    max-width: 385px;
+  }
+}
+
+/* Tablet 768px: bir sütun. Yazı, panel, nöqtələr, düymə */
+@media (max-width: 768px) {
+  .edition-row,
+  .edition-row--reversed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 40px 162px;
+    text-align: center;
+  }
+
+  /* contents: qutu yox olur, içindəkilər birbaşa .edition-row-un elementi olur.
+     Ona görə düyməni order ilə panelin altına keçirə bilirik */
+  .edition-row__content {
+    display: contents;
+  }
+
+  .edition-row__title {
+    max-width: none;
+    font-size: 48px;
+  }
+
+  .edition-row__text {
+    max-width: none;
+    margin-bottom: 25px;
+  }
+
+  .edition-row__visual,
+  .edition-row--reversed .edition-row__visual {
+    order: 1;
+    width: 100%;
+    max-width: 477px;
+  }
+
+  .edition-row__dots {
+    order: 2;
+    display: flex;
+    gap: 16px;
+    margin: 17px 0 49px;
+  }
+
+  .edition-row__button {
+    order: 3;
+  }
+
+  /* Kart açılanda: panel daralır, kart enlənir və yuxarı qalxır */
+  .edition-row__visual--open .edition-row__panel {
+    margin: 0 24px;
+  }
+
+  .edition-row__visual--open .edition-row__card {
+    right: 0;
+    left: 0;
+    height: 175px;
+    border-radius: 12px;
+  }
+
+  .edition-row__visual--open .edition-row__card-content {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .edition-row,
+  .edition-row--reversed {
+    padding: 0 15px 114px;
+  }
+
+  .edition-row__title {
+    margin-bottom: 16px;
+    font-size: clamp(32px, 10vw, 40px);
+  }
+
+  .edition-row__text {
+    max-width: 330px;
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  .edition-row__visual--open .edition-row__card {
+    height: 185px;
+  }
+
+  .edition-row__card-title {
+    max-width: 250px;
+  }
+}

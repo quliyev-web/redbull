@@ -1,0 +1,150 @@
+.editions-flavors {
+  display: grid;
+  grid-template-columns: 53.6% 46.4%;
+  align-items: center;
+  padding: 75px 0 140px;
+  background-color: #ffffff;
+  color: #000f1e;
+}
+
+/* Bankanın və panelin son ölçüsü */
+.editions-flavors__visual {
+  position: relative;
+  justify-self: center;
+  width: 460px;
+  height: 538px;
+}
+
+/* --grow (0..1): eni 78%-dən 100%-ə çatır, 97px aşağıdan yerinə qalxır */
+.editions-flavors__panel {
+  position: absolute;
+  top: calc(97px * (1 - var(--grow)));
+  left: 50%;
+  width: calc(78% + 22% * var(--grow));
+  height: 100%;
+  border-radius: 12px;
+  background-color: #f38005;
+  transform: translateX(-50%);
+}
+
+/* Bankanı panelin aşağı kənarında kəsir. -100px: yuxarıda və yanlarda kəsilmir */
+.editions-flavors__clip {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-100px -100px calc(-97px * (1 - var(--grow))) -100px);
+}
+
+.editions-flavors__can {
+  position: absolute;
+  top: calc(6px + 26px * var(--grow));
+  left: 50%;
+  width: 222px;
+  height: auto;
+  filter: drop-shadow(18px 16px 16px rgba(90, 40, 0, 0.35));
+  transform: translateX(-50%);
+}
+
+.editions-flavors__item {
+  max-width: 480px;
+}
+
+.editions-flavors__item + .editions-flavors__item {
+  margin-top: 40px;
+}
+
+.editions-flavors__item h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.editions-flavors__item p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 30px;
+}
+
+@media (max-width: 1024px) {
+  .editions-flavors {
+    grid-template-columns: 50.7% 1fr;
+    column-gap: 5%;
+    padding: 75px 8% 90px 6.6%;
+  }
+
+  .editions-flavors__visual {
+    width: 100%;
+  }
+
+  .editions-flavors__item {
+    max-width: 380px;
+  }
+}
+
+/* Tablet 768px: narıncı fon ekranda qalır, ağ hissə onun üstünə sürüşür */
+@media (max-width: 768px) {
+  .editions-flavors {
+    display: block;
+    padding: 0;
+  }
+
+  /* sticky: yuxarıya çatanda dayanır */
+  .editions-flavors__visual {
+    position: sticky;
+    top: 0;
+    height: 540px;
+  }
+
+  /* Panel burada böyümür, bütün eni tutur */
+  .editions-flavors__panel {
+    top: 0;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .editions-flavors__clip {
+    clip-path: inset(0);
+  }
+
+  .editions-flavors__can {
+    top: 84px;
+  }
+
+  /* -122px: ağ hissə narıncının üstünə çıxır */
+  .editions-flavors__texts {
+    position: relative;
+    z-index: 1;
+    margin-top: -122px;
+    padding: 122px 40px 124px;
+    border-radius: 14px 14px 0 0;
+    background-color: #ffffff;
+  }
+
+  .editions-flavors__item {
+    max-width: none;
+  }
+
+  .editions-flavors__item h2 {
+    font-size: 22px;
+  }
+
+  .editions-flavors__item p {
+    font-size: 18px;
+    line-height: 29px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .editions-flavors__texts {
+    padding: 122px 24px 104px;
+  }
+
+  .editions-flavors__item + .editions-flavors__item {
+    margin-top: 34px;
+  }
+
+  .editions-flavors__item p {
+    font-size: 17px;
+    line-height: 27px;
+  }
+}

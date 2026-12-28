@@ -1,0 +1,126 @@
+.editions-hero {
+  padding: 153px 24px 0;
+  background-color: #eeeeee;
+  color: #000f1e;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Səhifə açılanda yazılar yumşaq görünür */
+.editions-hero__eyebrow,
+.editions-hero__title,
+.editions-hero__text {
+  animation: editions-hero-in 0.6s ease both;
+}
+
+@keyframes editions-hero-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.editions-hero__eyebrow {
+  margin: 0 0 20px;
+  color: #5b6670;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 10em: başlıq iki sətrə bölünür */
+.editions-hero__title {
+  max-width: 10em;
+  margin: 0 auto;
+  font-size: clamp(48px, 6.7vw, 110px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.editions-hero__text {
+  max-width: 870px;
+  margin: 26px auto 90px;
+  font-size: 19px;
+  line-height: 30px;
+}
+
+/* 436px bankadan qısadır, ona görə bankaların altı kəsilir */
+.editions-hero__cans {
+  display: flex;
+  justify-content: center;
+  gap: 17px;
+  height: 436px;
+}
+
+.editions-hero__cans img {
+  display: block;
+  width: 181px;
+  height: auto;
+  filter: drop-shadow(14px 10px 14px rgba(0, 15, 30, 0.25));
+}
+
+/* 1024px: bankalar kiçilir və bütöv görünür */
+@media (max-width: 1024px) {
+  .editions-hero {
+    padding: 150px 40px 86px;
+  }
+
+  .editions-hero__title {
+    font-size: 76px;
+  }
+
+  .editions-hero__text {
+    margin-bottom: 82px;
+  }
+
+  .editions-hero__cans {
+    height: auto;
+  }
+
+  .editions-hero__cans img {
+    width: 154px;
+  }
+}
+
+/* Tablet 768px */
+@media (max-width: 768px) {
+  .editions-hero__title {
+    font-size: 64px;
+  }
+
+  .editions-hero__text {
+    font-size: 18px;
+    line-height: 29px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .editions-hero {
+    padding: 138px 20px 162px;
+  }
+
+  .editions-hero__eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .editions-hero__title {
+    font-size: clamp(36px, 12vw, 48px);
+  }
+
+  .editions-hero__text {
+    margin-top: 22px;
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  /* vw ekranın eninin faizidir: 3 banka həmişə ekrana sığır */
+  .editions-hero__cans {
+    gap: 3vw;
+  }
+
+  .editions-hero__cans img {
+    width: 28vw;
+  }
+}
