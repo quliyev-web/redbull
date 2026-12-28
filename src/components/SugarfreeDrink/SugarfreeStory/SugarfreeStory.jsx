@@ -63,7 +63,7 @@ const sugarfree = {
 };
 
 // İçindəki yazı scroll etdikcə aşağıdan qalxır və görünür
-function RiseText({ className, children }) {
+export function RiseText({ className, children }) {
   const boxRef = useRef(null);
   const rise = useRiseProgress(boxRef);
 
