@@ -71,7 +71,6 @@ function ProductFormula() {
                 : 'product-formula__can-box'
             }
           >
-            {/* Qapaq bankanın arxasında gizlənir, is-open olanda yuxarı çıxır */}
             <img className="product-formula__cap" src={capImage} alt="" />
             <img
               className="product-formula__can"

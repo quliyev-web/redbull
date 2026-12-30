@@ -32,7 +32,6 @@ function ProductIntro({
       <div className="product-intro__content">
         <p className="product-intro__eyebrow">{eyebrow}</p>
         <h1 className="product-intro__title">{title}</h1>
-        {/* Mətn yalnız verilibsə çıxır (sugarfree-də yoxdur) */}
         {text && <p className="product-intro__text">{text}</p>}
         <button
           className={`btn btn--${buttonVariant}`}

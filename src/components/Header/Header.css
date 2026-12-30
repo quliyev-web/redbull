@@ -661,7 +661,6 @@
     top: 0;
     max-height: calc(100vh - 130px);   /* linklər ekrana sığmasa, sol tərəf özü sürüşür */
     overflow-y: auto;
-    scrollbar-width: none;
     padding-left: 15px;                /* linkin hover fonu soldan kəsilməsin */
     margin-left: -15px;
     box-sizing: content-box;
@@ -792,4 +791,61 @@
   .country-bar button {
     right: 12px;
   }
+}
+
+/* ===== Yan menyunun scroll xətti: menyu açılan kimi görünür və itmir ===== */
+.side-menu::-webkit-scrollbar,
+.side-left::-webkit-scrollbar {
+  width: 4px;
+  height: 0;
+}
+
+.side-menu::-webkit-scrollbar-track,
+.side-left::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.side-menu::-webkit-scrollbar-thumb,
+.side-left::-webkit-scrollbar-thumb {
+  background: #9f9f9f;
+}
+
+.Header.hd-white {
+  height: 60px;
+  background: #fff;
+}
+
+.hd-white .nav-btn {
+  border-color: #cdd0d3;
+  background: #f2f3f4;
+  color: #000f1e;
+}
+
+.hd-white .list {
+  border-color: #e5e7e8;
+  background: #f2f3f4;
+}
+
+.hd-white .list > li > a,
+.hd-white .drop-btn,
+.hd-white .user-icon {
+  color: #000f1e;
+}
+
+.hd-white .nav-btn:hover,
+.hd-white .user-icon:hover,
+.hd-white .list > li > a:hover,
+.hd-white .drop-btn:hover,
+.hd-white .drop-btn:focus,
+.hd-white .dropdown:hover .drop-btn {
+  background: #e2e4e6;
+}
+
+.Header.hd-dark {
+  background: #021528;
+}
+
+.hd-dark .list,
+.hd-dark .nav-btn {
+  background: rgba(255, 255, 255, 0.055);
 }

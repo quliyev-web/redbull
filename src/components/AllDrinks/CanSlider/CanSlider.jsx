@@ -269,14 +269,11 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
 
   return (
     <section className="can-slider">
-      {/* Sol rəngli hissə, rəng yumşaq dəyişir */}
       <div
         className="can-slider__color"
         style={{ backgroundColor: activeSlide.background }}
       />
 
-      {/* Yazılar üst-üstə durur, aktivi görünür, qalanları şəffafdır.
-          Dəyişəndə köhnə yavaş-yavaş solur, yenisi eyni anda görünür */}
       {slides.map((slide, index) => {
         const isActive = index === activeIndex;
 
@@ -320,8 +317,6 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
         );
       })}
 
-      {/* Bankalar dairə kimi düzülüb: bütün 5 banka həmişə burada durur,
-          yalnız yerləri dəyişir. Tutub sağa-sola çəkmək olar */}
       <div
         className="can-slider__cans"
         onPointerDown={handlePointerDown}
@@ -361,7 +356,6 @@ function CanSlider({ eyebrow, description, slideIds, startIndex = 0 }) {
         })}
       </div>
 
-      {/* Oxlar slaydlardan kənardadır, ona görə keçid zamanı yanıb-sönmür */}
       <div className="can-slider__arrows">
         <button
           className="can-slider__arrow"

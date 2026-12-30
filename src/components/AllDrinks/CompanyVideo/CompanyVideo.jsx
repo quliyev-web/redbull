@@ -5,7 +5,6 @@ import companyVideo from '../../Videos/1987.mp4';
 function CompanyVideo() {
   return (
     <section className="company-video">
-      {/* Video əvvəl kiçik kart kimi görünür, scroll etdikcə böyüyüb bütün ekranı tutur */}
       <ScrollExpand
         src={companyVideo}
         mediaType="video"

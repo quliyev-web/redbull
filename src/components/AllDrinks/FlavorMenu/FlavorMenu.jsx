@@ -45,7 +45,6 @@ function FlavorMenu({ isOpen, onClose }) {
   // Yoxsa Header və o biri bölmələr onun üstündə qalardı
   return createPortal(
     <div className={isOpen ? 'flavor-menu is-open' : 'flavor-menu'}>
-      {/* Tünd fon: klikləyəndə menyu bağlanır */}
       <div className="flavor-menu__overlay" onClick={onClose} />
 
       <div className="flavor-menu__panel" role="dialog" aria-label="Red Bull Enerji İçkiləri">

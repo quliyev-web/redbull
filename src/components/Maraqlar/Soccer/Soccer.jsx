@@ -39,20 +39,16 @@ function Soccer() {
 
   return (
     <div className="music">
-      {/* yuxarıdakı banner */}
       <div className="music-banner">
         <picture>
-          {/* laptop, planşet və telefonda şəklin tam kadrı */}
           <source media="(max-width: 1024px)" srcSet={futbolBannerMobil} />
           <img src={futbolBanner} alt="" className="music-banner-img" />
         </picture>
         <h1 className="music-title">Futbol</h1>
       </div>
 
-      {/* bannerin üstünə çıxan böyük kart */}
-      <a href="https://www.redbull.com/az-az/her-yeni-futbol-azarkeshinin-bilmeli-oldugunu-qaydalar" className="music-card">
+      <div className="music-card">
         <picture>
-          {/* laptop, planşet və telefonda şəkil bütöv görünür */}
           <source media="(max-width: 1024px)" srcSet={futbolKartTablet} />
           <img src={futbolKart} alt="" className="music-card-img" />
         </picture>
@@ -71,15 +67,14 @@ function Soccer() {
             <span className="music-card-meta">Futbol · 3 Min</span>
           </div>
         </div>
-      </a>
+      </div>
 
-      {/* "Daha çox hekayə oxu" karuseli */}
       <section className="music-more">
         <h2 className="music-more-title">Daha çox hekayə oxu</h2>
 
         <div className="music-slider">
           <div className="music-list" ref={listRef} onScroll={checkArrows}>
-            <a href="https://www.redbull.com/az-az/futbolun-ferqli-medeniyetlerini-kesh-et" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={medeniyyet} alt="" />
               </div>
@@ -87,9 +82,9 @@ function Soccer() {
               <h3>Futbolun Fərqli Mədəniyyətlərini Kəşf Et</h3>
               <p>Futbol hər yerdə eyni həyəcanı yaşadır, amma hər ölkə onu özünəməxsus şəkildə...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/tags/football" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={gunu} alt="" />
               </div>
@@ -97,9 +92,9 @@ function Soccer() {
               <h3>Red Bull Four 2 Score: Bakıda Ən Sürətli Futbol Günü</h3>
               <p>Avropa Oyunları Parkı sözün əsl mənasında futbol enerjisinin, küçə mədəniyyətinin və...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/tags/football" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={final} alt="" />
               </div>
@@ -107,9 +102,9 @@ function Soccer() {
               <h3>Red Bull Four 2 Score Milli Finalına gəlməzdən əvvəl bilməli olduqların</h3>
               <p>9 may saat 15:00-da Avropa Oyunları Parkı Red Bull Four 2 Score Milli Finalına ev...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/red-bull-four-2-score-milli-finalchilar" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={komanda} alt="" />
               </div>
@@ -117,9 +112,9 @@ function Soccer() {
               <h3>Red Bull Four 2 Score: Milli Finala Yüksələn Komandalar Məlum Oldu</h3>
               <p>Bakı, Gəncə və Lənkəranda keçirilən seçmə mərhələlərindən sonra Red Bull Four 2...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/kuche-futbolu-niye-klassikden-daha-dinamik-olur" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={kuche} alt="" />
               </div>
@@ -127,7 +122,7 @@ function Soccer() {
               <h3>Küçə futbolu niyə klassikdən daha dinamik olur?</h3>
               <p>Küçə futbolunda qalib gəlmək təkcə sürət yox, tez düşünməkdir. Dar meydançada...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
           </div>
 
           <button
@@ -149,11 +144,10 @@ function Soccer() {
         </div>
       </section>
 
-      {/* növbəti hekayə: şəkil solda, yazı sağda */}
       <section className="music-next-story">
-        <a href="https://www.redbull.com/az-az/her-yeni-futbol-azarkeshinin-bilmeli-oldugunu-qaydalar" className="music-next-img">
+        <div className="music-next-img">
           <img src={futbolNext} alt="" />
-        </a>
+        </div>
 
         <div className="music-next-content">
           <span className="music-next-label">NÖVBƏTİ HEKAYƏNİ OXU</span>
@@ -166,7 +160,7 @@ function Soccer() {
             </p>
           </div>
           <div className="music-card-bottom">
-            <a href="https://www.redbull.com/az-az/her-yeni-futbol-azarkeshinin-bilmeli-oldugunu-qaydalar" className="music-card-btn">Hekayəni Oxumaq</a>
+            <span className="music-card-btn">Hekayəni Oxumaq</span>
             <span className="music-story-time">dəq. oxu</span>
           </div>
         </div>

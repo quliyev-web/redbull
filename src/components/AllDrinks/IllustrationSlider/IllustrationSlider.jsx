@@ -178,7 +178,6 @@ function IllustrationSlider() {
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
       >
-        {/* Bütün slaydlar yan-yana bir lentdədir, lent sağa-sola hərəkət edir */}
         <div
           className="illustration-slider__track"
           style={trackStyle}
@@ -230,7 +229,6 @@ function IllustrationSlider() {
           <ArrowIcon direction="right" />
         </button>
 
-        {/* Ekran oxuyucu üçün hansı slaydın açıq olduğunu bildirir */}
         <p className="illustration-slider__status" aria-live="polite">
           {activeIndex + 1} / {slideCount}
         </p>

@@ -48,7 +48,6 @@ function EditionRow({ id, edition, flavor, isReversed = false }) {
         ref={visualRef}
       >
         <div className="edition-row__panel">
-          {/* Scroll etdikcə konturlu yazı bankanın arxasında sola sürüşür */}
           <p
             className="edition-row__line"
             aria-hidden="true"
@@ -65,7 +64,6 @@ function EditionRow({ id, edition, flavor, isReversed = false }) {
           />
         </div>
 
-        {/* Panelin altındakı hissə, açılanda dad kartı olur */}
         <div className="edition-row__card">
           <div className="edition-row__card-content">
             <p className="edition-row__card-title">{flavor}</p>
@@ -76,7 +74,6 @@ function EditionRow({ id, edition, flavor, isReversed = false }) {
         </div>
       </div>
 
-      {/* Birinci nöqtə kartı bağlayır, ikinci açır */}
       <div className="edition-row__dots">
         <button
           className={

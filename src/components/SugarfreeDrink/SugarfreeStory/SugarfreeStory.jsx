@@ -119,7 +119,6 @@ function SugarfreeStory({ drink = sugarfree }) {
 
   return (
     <div className="sugarfree-story">
-      {/* Sol tərəf: banka bütün bölmə boyu ekranda ilişib qalır */}
       <div className="sugarfree-story__left">
         <div
           className="sugarfree-story__stage"
@@ -155,7 +154,6 @@ function SugarfreeStory({ drink = sugarfree }) {
         </div>
       </div>
 
-      {/* Sağ tərəf: yazılar adi qaydada scroll olunur */}
       <div className="sugarfree-story__benefits" ref={benefitsRef}>
         <p className="sugarfree-story__intro">{intro}</p>
 

@@ -17,7 +17,6 @@ function ProductOutro() {
   return (
     <div className="product-outro" ref={trackRef}>
       <div className="product-outro__stage" style={{ '--drop': drop }}>
-        {/* Scroll etdikcə yazı sola sürüşür */}
         <p
           className="product-outro__line"
           aria-hidden="true"

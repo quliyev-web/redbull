@@ -18,6 +18,8 @@ function Header() {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const location = useLocation();
+  const white = location.pathname === "/dayaniqliq";
+  const dark = location.pathname === "/maraqlar";
 
   // aşağı scroll edəndə header yuxarı qalxıb gizlənir, yuxarı scroll edəndə geri düşür
   useEffect(() => {
@@ -27,7 +29,7 @@ function Header() {
 
     const onScroll = () => {
       const y = window.scrollY;
-      const top = y < 300;   // səhifənin başı: header həmişə görünür və fonsuzdur
+      const top = y < (white ? 5 : 300);   // səhifənin başı: header həmişə görünür və fonsuzdur
 
       if (top) {
         setHidden(false);
@@ -48,7 +50,7 @@ function Header() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [menuOpen]);
+  }, [menuOpen, white]);
 
   // zolağı yadda saxlayır ki, redbull.com-dan "Geri" ilə qayıdanda da görünsün
   const changeCountryBar = (show) => {
@@ -65,12 +67,13 @@ function Header() {
   if (menuOpen) headerClass += " menu-open";
   else {
     if (hidden) headerClass += " hd-hidden";
-    if (solid) headerClass += " hd-solid";
+    if (white) headerClass += " hd-white";
+    else if (dark) headerClass += " hd-dark";
+    else if (solid) headerClass += " hd-solid";
   }
 
   return (
     <>
-    {/* başqa ölkə seçiləndə yuxarıda çıxan zolaq */}
     {countryBar && (
       <div className="country-bar">
         <p>
@@ -161,11 +164,13 @@ function Header() {
           </nav>
         )}
 
-        <div className="hd-part-3">
-          <NavLink to="/Account" className="user-icon">
-            <LuUser />
-          </NavLink>
-        </div>
+        {(!white || menuOpen) && (
+          <div className="hd-part-3">
+            <NavLink to="/Account" className="user-icon">
+              <LuUser />
+            </NavLink>
+          </div>
+        )}
       </div>
 
       {menuOpen && (

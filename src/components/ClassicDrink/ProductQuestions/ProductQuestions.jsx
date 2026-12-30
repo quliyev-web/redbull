@@ -80,13 +80,11 @@ function ProductQuestions({ questions = defaultQuestions }) {
                   onClick={() => handleClick(item.id)}
                 >
                   {item.question}
-                  {/* Ox: açıq sualda yuxarı, bağlıda aşağı baxır */}
                   <span className="product-questions__arrow">
                     {isExpanded ? <FiChevronUp /> : <FiChevronDown />}
                   </span>
                 </button>
 
-                {/* Tablet və mobil: cavab sualın altında */}
                 {isExpanded && (
                   <div className="product-questions__answer product-questions__answer--inline">
                     {answerContent}
@@ -97,7 +95,6 @@ function ProductQuestions({ questions = defaultQuestions }) {
           })}
         </div>
 
-        {/* Masaüstü: cavab sağda. key dəyişəndə cavab yumşaq görünür */}
         <div
           className="product-questions__answer product-questions__answer--side"
           key={activeId}

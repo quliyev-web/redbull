@@ -380,7 +380,7 @@ function SideRedbull({ setMenuOpen, setCountryBar }) {
                 </div>
               </a>
             </div>
-            <NavLink to="/cizgi-filmleri" className="etrafli-nav" onClick={() => setMenuOpen(false)}>
+            <NavLink to="/cizgi-filmleri" target="_blank" className="etrafli-nav" onClick={() => setMenuOpen(false)}>
               <div className="etrafli-card">
                 <img className="etrafli-img" src={etrafli2} alt="Cizgi filmləri" />
                 <div className="etrafli-text">
@@ -389,7 +389,7 @@ function SideRedbull({ setMenuOpen, setCountryBar }) {
                 </div>
               </div>
             </NavLink>
-            <NavLink to="/dayaniqliq" className="etrafli-nav" onClick={() => setMenuOpen(false)}>
+            <NavLink to="/dayaniqliq" target="_blank" className="etrafli-nav" onClick={() => setMenuOpen(false)}>
               <div className="etrafli-card">
                 <img className="etrafli-img" src={etrafli3} alt="Dayanıqlıq" />
                 <div className="etrafli-text">
@@ -517,7 +517,6 @@ function SideRedbull({ setMenuOpen, setCountryBar }) {
                   setCountryBar(c.link !== '/')   // başqa ölkə seçiləndə yuxarıdakı zolaq çıxır
                 }}
               >
-                {/* bayraq yeri: şəkil yoxdursa, boş yer qalır */}
                 <span className="country-flag">{c.flag && <img src={c.flag} alt="" />}</span>
                 {c.name}
                 {c.name === country.name && <FiCheck className="country-icon" />}

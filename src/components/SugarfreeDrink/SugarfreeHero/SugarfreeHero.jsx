@@ -21,7 +21,6 @@ function SugarfreeHero({
         <img className="sugarfree-hero__can" src={can} alt={title} />
       </div>
 
-      {/* Böyük bəzək yazısı, ekran oxuyucusu oxumur */}
       <p
         className={
           isEdition

@@ -12,8 +12,6 @@ function EditionsHero() {
         Bull Enerji İçkisi kimi, amma fərqli dadlarla qanadlandırııır.
       </p>
 
-      {/* Object.entries obyekti siyahıya çevirir: [['blue', {...}], ['apricot', {...}], ...].
-          Hər banka öz səhifəsinə aparır */}
       <div className="editions-hero__cans">
         {Object.entries(editions).map(([id, edition]) => (
           <Link key={id} to={`/ickiler/cesidler/${id}`}>

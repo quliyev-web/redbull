@@ -52,7 +52,6 @@ function AllEditions() {
       <EditionsHero />
       <EditionsFlavors />
 
-      {/* Blue: şəkil sağda, Apricot: solda (isReversed), Yellow: sağda */}
             <EditionRow
         id="blue"
         edition={editions.blue}

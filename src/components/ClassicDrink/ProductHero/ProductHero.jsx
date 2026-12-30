@@ -20,7 +20,6 @@ function ProductHero() {
 
   return (
     <div className="product-hero" ref={trackRef}>
-      {/* Bu qutu ekranda ilişib qalır, scroll yalnız animasiyanı hərəkət etdirir */}
       <div
         className="product-hero__stage"
         style={{ '--shrink': shrink, '--move': move, '--progress': progress }}

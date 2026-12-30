@@ -39,20 +39,16 @@ function Oyun() {
 
   return (
     <div className="music">
-      {/* yuxarıdakı banner */}
       <div className="music-banner">
         <picture>
-          {/* laptop, planşet və telefonda şəklin tam kadrı */}
           <source media="(max-width: 1024px)" srcSet={oyunBannerMobil} />
           <img src={oyunBanner} alt="" className="music-banner-img" />
         </picture>
         <h1 className="music-title">Oyunlar</h1>
       </div>
 
-      {/* bannerin üstünə çıxan böyük kart */}
-      <a href="https://www.redbull.com/az-az/gta-6-gizli-missiyalar" className="music-card">
+      <div className="music-card">
         <picture>
-          {/* laptop, planşet və telefonda şəkil bütöv görünür */}
           <source media="(max-width: 1024px)" srcSet={oyunKartTablet} />
           <img src={oyunKart} alt="" className="music-card-img" />
         </picture>
@@ -71,15 +67,14 @@ function Oyun() {
             <span className="music-card-meta">Oyunlar · 4 Min</span>
           </div>
         </div>
-      </a>
+      </div>
 
-      {/* "Daha çox hekayə oxu" karuseli */}
       <section className="music-more">
         <h2 className="music-more-title">Daha çox hekayə oxu</h2>
 
         <div className="music-slider">
           <div className="music-list" ref={listRef} onScroll={checkArrows}>
-            <a href="https://www.redbull.com/az-az/tags/red-bull-games" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={qaraj} alt="" />
               </div>
@@ -87,9 +82,9 @@ function Oyun() {
               <h3>GTA 6: Qarajlar, sığınacaqlar və əmlak alışı haqqında bilməli olduqların</h3>
               <p>GTA 6-da qarajlar və sığınacaqlar haradadır, qiymətləri nə qədərdir və neçə maşın...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/gta-6-baliq-tutmaq" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={baliq} alt="" />
               </div>
@@ -97,9 +92,9 @@ function Oyun() {
               <h3>GTA 6-da balıq tutmağa nə vaxt başlamaq olar?</h3>
               <p>GTA 6-da balıq tutmaq, yem seçimi və ən yaxşı balıq ovu məkanları haqqında bütün...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/gta-6-oyununu-daha-real-gosteren-9-ince-detal" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={detal} alt="" />
               </div>
@@ -107,9 +102,9 @@ function Oyun() {
               <h3>GTA 6 oyununu daha real göstərən 9 incə detal</h3>
               <p>Rockstar-ın GTA 6-nın yaradılmasına göstərdiyi diqqət oyunun hər detalında hi...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/gta-6-kodlar" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={kod} alt="" />
               </div>
@@ -117,9 +112,9 @@ function Oyun() {
               <h3>GTA 6-da hiylə kodları</h3>
               <p>GTA 6-da 61 hile kodu var: pul, tanklar və partlayan futbol topları! Amma bu dəfə...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/gta-6-ya-hazirliq" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={vice} alt="" />
               </div>
@@ -127,7 +122,7 @@ function Oyun() {
               <h3>Vice City səni gözləyir: GTA 6-ya hazırsan?</h3>
               <p>Vice City səni çağırır, bəs sən hazırsan? Yarımçıq qalan oyunları bitirməkdən tutm...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
           </div>
 
           <button
@@ -149,11 +144,10 @@ function Oyun() {
         </div>
       </section>
 
-      {/* növbəti hekayə: şəkil solda, yazı sağda */}
       <section className="music-next-story">
-        <a href="https://www.redbull.com/az-az/gta-6-gizli-missiyalar" className="music-next-img">
+        <div className="music-next-img">
           <img src={oyunNext} alt="" />
-        </a>
+        </div>
 
         <div className="music-next-content">
           <span className="music-next-label">NÖVBƏTİ HEKAYƏNİ OXU</span>
@@ -166,7 +160,7 @@ function Oyun() {
             </p>
           </div>
           <div className="music-card-bottom">
-            <a href="https://www.redbull.com/az-az/gta-6-gizli-missiyalar" className="music-card-btn">Hekayəni Oxumaq</a>
+            <span className="music-card-btn">Hekayəni Oxumaq</span>
             <span className="music-story-time">dəq. oxu</span>
           </div>
         </div>

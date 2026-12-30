@@ -33,7 +33,6 @@ function ProductBenefits() {
         />
 
         <div className="product-benefits__list">
-          {/* Hər fayda üçün başlıq və mətn */}
           {benefits.map((benefit) => (
             <div key={benefit.id}>
               <h3>{benefit.title}</h3>

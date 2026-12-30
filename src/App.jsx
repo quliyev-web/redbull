@@ -16,6 +16,9 @@ import Fitnes from './components/Maraqlar/Fitnes/Fitnes';
 import Oyun from './components/Maraqlar/Oyunlar/Oyun';
 import Soccer from './components/Maraqlar/Soccer/Soccer';
 import Formula from './components/Maraqlar/F1/Formula';
+import Cartoon from './components/Maraqlar/Cartoon/Cartoon';
+import Lifecycle from './components/Maraqlar/Lifecycle/Lifecycle';
+import Siyahi from './components/Maraqlar/Siyahi/Siyahi';
 
 // "Bütün Red Bull Enerji İçkiləri" səhifəsinin komponentləri
 import ProductIntro from './components/AllDrinks/ProductIntro/ProductIntro';
@@ -87,23 +90,24 @@ function App() {
         <Header />
 
         <Routes>
-          {/* yalnız "Bütün Red Bull Enerji İçkiləri" linkinə klikləyəndə açılır */}
           <Route path="/ickiler" element={<Drinks />} />
           <Route path="/ickiler/klassik" element={<ClassicDrink />} />
           <Route path="/ickiler/sekersiz" element={<SugarfreeDrink />} />
           <Route path="/ickiler/cesidler/:editionId" element={<EditionDrink />} />
           <Route path="/ickiler/cesidler" element={<AllEditions />} />
 
-          {/* giriş və qeydiyyat səhifələri */}
           <Route path="/Account" element={<Account />} />
           <Route path="/qeydiyyat" element={<Register />} />
 
-          {/* maraqlar səhifələri */}
+          <Route path="/maraqlar" element={<Siyahi />} />
           <Route path="/maraqlar/musiqi" element={<Music />} />
           <Route path="/maraqlar/fitnes" element={<Fitnes />} />
           <Route path="/maraqlar/oyunlar" element={<Oyun />} />
           <Route path="/maraqlar/futbol" element={<Soccer />} />
           <Route path="/maraqlar/f1" element={<Formula />} />
+
+          <Route path="/cizgi-filmleri" element={<Cartoon />} />
+          <Route path="/dayaniqliq" element={<Lifecycle />} />
         </Routes>
       </div>
     </BrowserRouter>

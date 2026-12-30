@@ -1,0 +1,666 @@
+/* ===== Cizgi filmləri səhifəsi ===== */
+.cartoon {
+  background: #fff;
+}
+
+/* dar, qalın başlıqlar */
+.cartoon-slide h2,
+.cartoon-can h2,
+.cartoon-more-title {
+  margin: 0;
+  color: #000f1e;
+  font-family: 'Oswald', sans-serif !important;
+  font-weight: 700;
+}
+
+/* ===== yuxarıdakı böyük karusel ===== */
+.cartoon-hero {
+  position: relative;
+  aspect-ratio: 1520 / 891;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.cartoon-hero:active {
+  cursor: grabbing;
+}
+
+.cartoon-track {
+  display: flex;
+  height: 100%;
+}
+
+.cartoon-track.moving {
+  transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.cartoon-slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+/* şəklin sağ və sol kənarı ağa keçir */
+.cartoon-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+/* yazı: slayd dəyişəndə dumanlanıb itir, yenisi dumandan çıxır */
+.cartoon-slide-text {
+  position: absolute;
+  top: 101px;
+  left: 50%;
+  width: min(446px, 88%);
+  transform: translateX(-50%);
+  color: #000f1e;
+  text-align: center;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.cartoon-slide.active .cartoon-slide-text {
+  opacity: 1;
+  filter: none;
+}
+
+/* yazının arxasındakı ağ duman */
+.cartoon-slide-text::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 24px 20px rgba(255, 255, 255, 0.75);
+}
+
+.cartoon-slide h2 {
+  font-size: 36px;
+  line-height: 41.6px;
+}
+
+.cartoon-slide p {
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+/* dairəvi oxlar */
+.cartoon-round {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: 1px solid #d9dcde;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: #000f1e;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cartoon-round.left {
+  left: 15px;
+}
+
+.cartoon-round.right {
+  right: 15px;
+}
+
+/* ===== boz hissə: banka və kartlar ===== */
+.cartoon-body {
+  margin-top: 24px;
+  padding-bottom: 64px;
+  border-radius: 12px 12px 0 0;
+  background: #f8f8f8;
+}
+
+.cartoon-can {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 50px 73px 0 64px;
+}
+
+.cartoon-can-text {
+  flex: 0 1 430px;
+  margin-bottom: -28px;
+}
+
+.cartoon-can h2 {
+  font-size: 49px;
+  letter-spacing: 0.5px;
+  line-height: 64px;
+}
+
+.cartoon-can p {
+  margin: 13px 0 32px;
+  color: #666a6e;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.cartoon-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 20px;
+  background: #c90040;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s ease;
+}
+
+.cartoon-can-img {
+  display: block;
+  width: 66%;
+  max-width: 1144px;
+  min-width: 0;
+  height: auto;
+}
+
+/* ===== "Red Bull dünyasını kəşf et" ===== */
+.cartoon-more {
+  padding-top: 174px;
+}
+
+.cartoon-more-title {
+  margin: 0 64px 44px;
+  font-size: 27px;
+  line-height: 44px;
+}
+
+.cartoon-slider {
+  position: relative;
+}
+
+.cartoon-list {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  padding: 0 64px 20px;
+  margin-bottom: -20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 64px;
+  scrollbar-width: none;
+}
+
+.cartoon-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cartoon-card {
+  position: relative;
+  flex: 0 0 calc((100% - 72px) / 4);   /* ekranda 4 kart */
+  min-width: 0;
+  aspect-ratio: 330 / 441;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  color: #000814;
+  text-decoration: none;
+}
+
+/* şəkil yazıdan qalan bütün yeri tutur */
+.cartoon-card img {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+/* birinci kartın şəkli bir az enlidir, üz ortada qalsın */
+.cartoon-card:first-child img {
+  object-position: 21% center;
+}
+
+.cartoon-card-text {
+  position: relative;
+  z-index: 1;
+  padding: 12px 16px 14px;
+  background: #fff;
+}
+
+.cartoon-card h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.cartoon-card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 7px 0 0;
+  color: #666a6e;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.cartoon-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  color: #666a6e;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.cartoon-card-bottom b {
+  font-weight: 700;
+}
+
+/* video kartı: şəkil bütün kartı tutur, yazı üstündə aşağıdadır */
+.cartoon-card.video {
+  justify-content: flex-end;
+  background: #000d1c;
+  color: #fff;
+}
+
+.cartoon-card.video img,
+.cartoon-card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* video şəklin üstündədir, mouse gələnə qədər görünmür */
+.cartoon-card video {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* video oynayanda görünür */
+.cartoon-card video.playing {
+  opacity: 1;
+}
+
+.cartoon-card.video .cartoon-card-text {
+  background: none;
+}
+
+.cartoon-card.video .cartoon-card-bottom {
+  margin-top: 20px;
+  color: #fff;
+}
+
+/* ortadakı "play" dairəsi */
+.cartoon-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(0, 15, 30, 0.6);
+  transition: background 0.25s ease;
+}
+
+.cartoon-play::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 19px;
+  border-left: 16px solid #fff;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+
+.cartoon-card video.playing + .cartoon-play {
+  background: rgba(0, 15, 30, 0.8);
+}
+
+/* oxlar: mouse karuselin üstünə gələndə görünür */
+.cartoon-arrow {
+  position: absolute;
+  top: calc(50% - 32px);
+  z-index: 2;
+  width: 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  color: #000814;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s, background 0.2s ease;
+}
+
+.cartoon-arrow.left {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.cartoon-arrow.right {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+@media screen and (hover: hover) {
+  .cartoon-round:hover {
+    background: #eceeef;
+  }
+
+  .cartoon-btn:hover {
+    background: #a80036;
+  }
+
+  /* yazılı kartda şəkil yavaş böyüyür */
+  .cartoon-card:not(.video):hover img {
+    transform: scale(1.04);
+  }
+
+  .cartoon-slider:hover .cartoon-arrow:not(.off) {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .cartoon-arrow:hover {
+    background: #e5e5e5;
+  }
+}
+
+/* laptop */
+@media screen and (max-width: 1024px) {
+  .cartoon-hero {
+    aspect-ratio: auto;
+    height: 471px;
+  }
+
+  /* şəkil karuseldən hündürdür: yuxarısı yerində qalır, aşağısı kəsilir */
+  .cartoon-slide img {
+    height: 641px;
+  }
+
+  /* kəsilən yer ağa keçir */
+  .cartoon-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 16px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+    pointer-events: none;
+  }
+
+  .cartoon-slide-text {
+    top: 84px;
+  }
+
+  .cartoon-can {
+    padding: 55px 6.7vw 0 64px;
+  }
+
+  .cartoon-can-text {
+    flex: none;
+    margin-bottom: -18px;
+  }
+
+  .cartoon-can h2 {
+    width: 6.6em;
+    font-size: clamp(36px, 4.5vw, 46px);
+    line-height: 1.3;
+  }
+
+  .cartoon-can p {
+    max-width: 260px;
+  }
+
+  .cartoon-can-img {
+    width: 57.5vw;
+  }
+
+  .cartoon-more {
+    padding-top: 165px;
+  }
+
+  .cartoon-more-title {
+    margin-bottom: 41px;
+    font-size: 26.5px;
+  }
+
+  .cartoon-card {
+    flex-basis: calc((100% - 48px) / 3);   /* 3 kart */
+    min-height: 376px;
+  }
+}
+
+/* laptop və planşetdə oxlar həmişə görünür */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .cartoon-arrow:not(.off) {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* planşet */
+@media screen and (max-width: 768px) {
+  /* şəkil bütöv görünür, kəsilmir */
+  .cartoon-hero {
+    height: 640px;
+  }
+
+  .cartoon-slide img {
+    height: 100%;
+  }
+
+  /* şəklin aşağısı ağa keçir */
+  .cartoon-hero::after {
+    height: 24px;
+  }
+
+  .cartoon-slide-text {
+    top: 60px;
+    width: 312px;
+  }
+
+  .cartoon-slide h2 {
+    font-size: 33px;
+    letter-spacing: -0.7px;
+    line-height: 36px;
+  }
+
+  .cartoon-slide p {
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  /* dairəvi oxlar toxunanda görünür */
+  .cartoon-round {
+    opacity: 0;
+    transition: opacity 0.3s ease, background 0.2s ease;
+  }
+
+  .cartoon-hero.touched .cartoon-round {
+    opacity: 1;
+  }
+
+  .cartoon-body {
+    margin-top: 14px;
+  }
+
+  /* şəkil üstdə, yazı altda */
+  .cartoon-can {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 43px;
+    padding: 54px 40px 0;
+  }
+
+  .cartoon-can-text {
+    margin-bottom: 0;
+  }
+
+  .cartoon-can h2 {
+    width: auto;
+    font-size: 40px;
+    line-height: 52px;
+  }
+
+  .cartoon-can p {
+    max-width: none;
+    margin: 13px 0 32px;
+    font-size: 17.5px;
+  }
+
+  .cartoon-can-img {
+    width: 88.3vw;
+    align-self: center;
+  }
+
+  .cartoon-more {
+    padding-top: 151px;
+  }
+
+  .cartoon-more-title {
+    margin: 0 40px 29px;
+    font-size: 22.5px;
+    line-height: 36px;
+  }
+
+  .cartoon-list {
+    gap: 20px;
+    padding: 0 40px 20px;
+    scroll-padding: 0 40px;
+  }
+
+  .cartoon-card {
+    flex-basis: calc((100% - 20px) / 2);   /* 2 kart */
+    aspect-ratio: 3 / 4;
+    min-height: 420px;
+  }
+
+  .cartoon-card-text {
+    padding: 15px 24px 24px;
+  }
+
+  .cartoon-card h3 {
+    font-size: clamp(17px, 2.87vw, 22px);
+    line-height: 1.4;
+  }
+
+  .cartoon-card p {
+    font-size: 17px;
+    line-height: 24px;
+  }
+}
+
+/* kompüterdə pəncərə daralanda: mouse gələndə də oxlar görünür */
+@media screen and (max-width: 768px) and (hover: hover) {
+  .cartoon-hero:hover .cartoon-round {
+    opacity: 1;
+  }
+}
+
+/* telefon */
+@media screen and (max-width: 480px) {
+  .cartoon-slide-text {
+    top: 63px;
+    width: min(300px, 88%);
+  }
+
+  .cartoon-slide h2 {
+    font-size: 29px;
+    line-height: 31px;
+  }
+
+  .cartoon-body {
+    padding-bottom: 40px;
+  }
+
+  .cartoon-can {
+    gap: 36px;
+    padding: 59px 16px 0;
+  }
+
+  .cartoon-can h2 {
+    font-size: 31px;
+    line-height: 40px;
+  }
+
+  .cartoon-can p {
+    margin: 10px 0 24px;
+  }
+
+  .cartoon-can-img {
+    width: 90.2vw;
+  }
+
+  .cartoon-more {
+    padding-top: 107px;
+  }
+
+  .cartoon-more-title {
+    margin: 0 16px 28px;
+    font-size: 21.5px;
+  }
+
+  /* barmaqla sürüşdürülür, növbəti kartın ucu görünür */
+  .cartoon-list {
+    gap: 12px;
+    padding: 0 16px 20px;
+    scroll-padding: 0 16px;
+  }
+
+  .cartoon-card {
+    flex-basis: calc(100% - 20px);
+    aspect-ratio: 4 / 5;
+    min-height: 400px;
+  }
+
+  .cartoon-card-text {
+    padding-top: 11px;
+  }
+
+  .cartoon-card h3 {
+    font-size: clamp(18px, 5.6vw, 21px);
+    line-height: 1.43;
+  }
+
+  .cartoon-arrow {
+    display: none;
+  }
+}

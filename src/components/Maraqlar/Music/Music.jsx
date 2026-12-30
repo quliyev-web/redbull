@@ -40,20 +40,16 @@ function Music() {
 
   return (
     <div className="music">
-      {/* yuxarıdakı banner */}
       <div className="music-banner">
         <picture>
-          {/* laptop, planşet və telefonda şəklin tam kadrı */}
           <source media="(max-width: 1024px)" srcSet={musicBannerMobil} />
           <img src={musicBanner} alt="" className="music-banner-img" />
         </picture>
         <h1 className="music-title">Musiqi</h1>
       </div>
 
-      {/* bannerin üstünə çıxan böyük kart */}
-      <a href="https://www.redbull.com/az-az/elektron-musigi" className="music-card">
+      <div className="music-card">
         <picture>
-          {/* laptop, planşet və telefonda şəkil bütöv görünür */}
           <source media="(max-width: 1024px)" srcSet={musicDjTablet} />
           <img src={musicDj} alt="" className="music-card-img" />
         </picture>
@@ -72,15 +68,14 @@ function Music() {
             <span className="music-card-meta">Musiqi · 11 Min</span>
           </div>
         </div>
-      </a>
+      </div>
 
-      {/* "Daha çox hekayə oxu" karuseli */}
       <section className="music-more">
         <h2 className="music-more-title">Daha çox hekayə oxu</h2>
 
         <div className="music-slider">
           <div className="music-list" ref={listRef} onScroll={checkArrows}>
-            <a href="https://www.redbull.com/az-az/red-bull-64-bars-f-rhyme-prod-aligee" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <picture>
                   <source media="(max-width: 480px)" srcSet={frhymeMobil} />
@@ -91,9 +86,9 @@ function Music() {
               <h3>Red Bull 64 Bars: F'RHYME prod. ALIGEE</h3>
               <p>F'Rhyme Red Bull 64 Bars çıxışında Bakının küçələrinə qayıdır.</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/red-bull-64-bars-noton-prod-amal" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={noton} alt="" />
               </div>
@@ -101,9 +96,9 @@ function Music() {
               <h3>Red Bull 64 Bars: NOTON prod. AMAL'</h3>
               <p>Milyonlarla dinlənilən mahnıların müəllifi, battle rap-in sərt səsi NOTON – Elvin...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/red-bull-64-bars-samra-prod-aligee" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={samra} alt="" />
               </div>
@@ -111,9 +106,9 @@ function Music() {
               <h3>Red Bull 64 Bars: SAMRA prod. ALIGEE</h3>
               <p>Samranı “Miracle” ilə tanıyanlar üçün bu çıxış sürpriz ola bilər lakin “Göz” və “AZN”i...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/red-bull-64-bars-uran-prod-amal" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={uran} alt="" />
               </div>
@@ -121,9 +116,9 @@ function Music() {
               <h3>Red Bull 64 Bars URAN prod. AMAL'</h3>
               <p>Red Bull 64 Bars layihəsinin yeni epizodunda Uran iyirmi ildən artıq...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/red-bull-64-bars-trino-prod-amal" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={trino} alt="" />
               </div>
@@ -131,7 +126,7 @@ function Music() {
               <h3>Red Bull 64 Bars: TRINO prod. AMAL'</h3>
               <p>İKİNCİ OLMAMAQ: TRİNO-NUN RED BULL 64 BARS HEKAYƏSİ</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
           </div>
 
           <button
@@ -153,11 +148,10 @@ function Music() {
         </div>
       </section>
 
-      {/* növbəti hekayə: şəkil solda, yazı sağda */}
       <section className="music-next-story">
-        <a href="https://www.redbull.com/az-az/elektron-musigi" className="music-next-img">
+        <div className="music-next-img">
           <img src={musicNext} alt="" />
-        </a>
+        </div>
 
         <div className="music-next-content">
           <span className="music-next-label">NÖVBƏTİ HEKAYƏNİ OXU</span>
@@ -170,7 +164,7 @@ function Music() {
             </p>
           </div>
           <div className="music-card-bottom">
-            <a href="https://www.redbull.com/az-az/elektron-musigi" className="music-card-btn">Hekayəni Oxumaq</a>
+            <span className="music-card-btn">Hekayəni Oxumaq</span>
             <span className="music-story-time">dəq. oxu</span>
           </div>
         </div>

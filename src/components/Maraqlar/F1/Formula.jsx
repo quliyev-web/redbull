@@ -39,20 +39,16 @@ function Formula() {
 
   return (
     <div className="music">
-      {/* yuxarıdakı banner */}
       <div className="music-banner">
         <picture>
-          {/* laptop, planşet və telefonda şəklin tam kadrı */}
           <source media="(max-width: 1024px)" srcSet={f1BannerMobil} />
           <img src={f1Banner} alt="" className="music-banner-img" />
         </picture>
         <h1 className="music-title">F1</h1>
       </div>
 
-      {/* bannerin üstünə çıxan böyük kart */}
-      <a href="https://www.redbull.com/az-az/f1-sprint-heftesonlari-2027" className="music-card">
+      <div className="music-card">
         <picture>
-          {/* laptop, planşet və telefonda şəkil bütöv görünür */}
           <source media="(max-width: 1024px)" srcSet={f1KartTablet} />
           <img src={f1Kart} alt="" className="music-card-img" />
         </picture>
@@ -70,15 +66,14 @@ function Formula() {
             <span className="music-card-meta">F1 · 6 Min</span>
           </div>
         </div>
-      </a>
+      </div>
 
-      {/* "Daha çox hekayə oxu" karuseli */}
       <section className="music-more">
         <h2 className="music-more-title">Daha çox hekayə oxu</h2>
 
         <div className="music-slider">
           <div className="music-list" ref={listRef} onScroll={checkArrows}>
-            <a href="https://www.redbull.com/az-az/max-vertsappen-singapur-qelebesi" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={sinqapur} alt="" />
               </div>
@@ -86,9 +81,9 @@ function Formula() {
               <h3>Sinqapur qələbəsi Max Verstappenin çempionluq şansları üçün nə vəd edir?</h3>
               <p>Oracle Red Bull Racing pilotu Malayziyadakı qələbəsinin ardınca Sinqapurda da iki dəf...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/azerbaycan-qran-prisinde-red-bull-racingden-ikiqat-podium" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={baki} alt="" />
               </div>
@@ -96,9 +91,9 @@ function Formula() {
               <h3>Azərbaycan Qran Prisində Red Bull Racing-dən ikiqat podium</h3>
               <p>Azərbaycan Qran Prisi Oracle Red Bull Racing üçün həmişə xüsusi yarışlardan biri...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/max-vs-100-yekun-siralama" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={neticeler} alt="" />
               </div>
@@ -106,9 +101,9 @@ function Formula() {
               <h3>Max vs 100 nəticələri: Bütün sürücülərin yekun sıralaması</h3>
               <p>Maks Ferstappen Silverstounda keçirilən “Max vs 100” yarışında 101 kartinq sürücüs...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/tags/f1" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={kartinq} alt="" />
               </div>
@@ -116,9 +111,9 @@ function Formula() {
               <h3>Maks Ferstappen kartinqdə 100 sürücüyə qarşı</h3>
               <p>Maks Ferstappen Silverstounda baş tutacaq "Max vs 100" dueli üçün yenidən kartinq...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
 
-            <a href="https://www.redbull.com/az-az/red-bull-racing-muqavilesi-2030-geder-uzadillib" className="music-story">
+            <div className="music-story">
               <div className="music-story-img">
                 <img src={gelecek} alt="" />
               </div>
@@ -126,7 +121,7 @@ function Formula() {
               <h3>Maks Ferstappenin gələcəyi bəlli oldu</h3>
               <p>Maks Ferstappen və "Oracle Red Bull Racing" 2016-cı ildən bəri bir çox...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </a>
+            </div>
           </div>
 
           <button
@@ -148,11 +143,10 @@ function Formula() {
         </div>
       </section>
 
-      {/* növbəti hekayə: şəkil solda, yazı sağda */}
       <section className="music-next-story">
-        <a href="https://www.redbull.com/az-az/f1-sprint-heftesonlari-2027" className="music-next-img">
+        <div className="music-next-img">
           <img src={f1Next} alt="" />
-        </a>
+        </div>
 
         <div className="music-next-content">
           <span className="music-next-label">NÖVBƏTİ HEKAYƏNİ OXU</span>
@@ -164,7 +158,7 @@ function Formula() {
             </p>
           </div>
           <div className="music-card-bottom">
-            <a href="https://www.redbull.com/az-az/f1-sprint-heftesonlari-2027" className="music-card-btn">Hekayəni Oxumaq</a>
+            <span className="music-card-btn">Hekayəni Oxumaq</span>
             <span className="music-story-time">dəq. oxu</span>
           </div>
         </div>
