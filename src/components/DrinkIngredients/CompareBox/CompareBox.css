@@ -1,0 +1,190 @@
+.compare-box {
+  margin-top: 24px;
+}
+
+/* İki bərabər sütun: solda Red Bull, sağda kartlar */
+.compare-box__drinks {
+  display: grid;
+  grid-template-columns: 161px 161px;
+  column-gap: 12px;
+  align-content: start;
+  /* Bir kart olanda da qutunun altında boşluq qalsın */
+  padding-bottom: 30px;
+}
+
+/* Ad yuxarıda, şəkil ortada, rəqəm aşağıda */
+.compare-box__main,
+.compare-box__card {
+  display: flex;
+  flex-direction: column;
+  min-height: 177px;
+  padding: 12px;
+}
+
+/* Bütün kartlar eyni xanadadır, ona görə üst-üstə durur */
+.compare-box__deck {
+  position: relative;
+  display: grid;
+}
+
+.compare-box__card {
+  grid-area: 1 / 1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 15, 30, 0.1);
+  transform-origin: bottom center;
+  transition: transform 0.3s ease-out, opacity 0.3s;
+}
+
+.compare-box__name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.compare-box__image {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  object-fit: contain;
+}
+
+.compare-box__amount {
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.compare-box__amount small {
+  display: block;
+  color: #5b6670;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+/* ---- Kartların sırası ---- */
+.compare-box__card.is-position-0 {
+  z-index: 3;
+}
+
+/* Arxadakılar kiçilir və aşağıdan 8px, 16px görünür */
+.compare-box__card.is-position-1 {
+  z-index: 2;
+  transform: translateY(8px) scale(0.9);
+}
+
+.compare-box__card.is-position-2 {
+  z-index: 1;
+  transform: translateY(16px) scale(0.8);
+}
+
+.compare-box__card.is-position-3 {
+  z-index: 0;
+  opacity: 0;
+  transform: translateY(16px) scale(0.8);
+}
+
+/* ---- Uçuş ---- */
+/* İrəli: öndəki kart əyilib sağa uçur və itir.
+   forwards: animasiya bitəndə kart son halında (görünməz) qalır */
+.compare-box__card.is-leaving {
+  z-index: 4;
+  pointer-events: none;
+  animation: compare-card-leave 0.4s ease-out forwards;
+}
+
+/* Geri: kart soldan uçub öz yerinə oturur */
+.compare-box__card.is-entering {
+  animation: compare-card-enter 0.4s ease-out;
+}
+
+@keyframes compare-card-leave {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(130%) rotate(20deg);
+  }
+}
+
+@keyframes compare-card-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-130%) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* VS dairəsi kartın sol kənarında, kartların üstündə durur */
+.compare-box__vs {
+  position: absolute;
+  top: 80px;
+  left: -21px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 24px;
+  border-radius: 999px;
+  background-color: #b9bec2;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Oxlar ikinci sütunda, kartların altındadır */
+.compare-box__arrows {
+  grid-column: 2;
+  display: flex;
+  justify-content: center;
+  gap: 21px;
+  margin: 40px 0 -30px;
+}
+
+.compare-box__arrows button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: #c6cacc;
+  color: #000f1e;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.compare-box__arrows button:hover {
+  background-color: #000f1e;
+  color: #ffffff;
+}
+
+.compare-box__source {
+  margin-top: 8px;
+  color: #5b6670;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Tablet 768px */
+@media (max-width: 768px) {
+  /* Yuxarı kənardakı nişana yer */
+  .compare-box {
+    margin-top: 46px;
+  }
+
+  .compare-box__source {
+    text-align: center;
+  }
+}
+/* Mobil 500px: iki sütun qutunun enini bərabər bölür */
+@media (max-width: 500px) {
+  .compare-box__drinks {
+    grid-template-columns: 1fr 1fr;
+  }
+}

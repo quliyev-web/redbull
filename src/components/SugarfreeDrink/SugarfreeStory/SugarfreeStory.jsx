@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 import './SugarfreeStory.css';
@@ -185,9 +186,9 @@ function SugarfreeStory({ drink = sugarfree }) {
             <span className="sugarfree-story__size">250 ml</span>
           </div>
 
-          <button className="btn btn--red sugarfree-story__button">
+          <Link to="terkib" className="btn btn--red sugarfree-story__button">
             Tərkibə bax
-          </button>
+          </Link>
         </div>
       </div>
     </div>

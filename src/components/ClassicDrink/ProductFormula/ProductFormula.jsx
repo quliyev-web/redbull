@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 import './ProductFormula.css';
@@ -112,9 +113,12 @@ function ProductFormula() {
               ))}
             </div>
 
-            <button className="btn btn--red product-formula__button">
+            <Link
+              to="/ickiler/klassik/terkib"
+              className="btn btn--red product-formula__button"
+            >
               Tərkibə bax
-            </button>
+            </Link>
           </div>
         </div>
       </div>

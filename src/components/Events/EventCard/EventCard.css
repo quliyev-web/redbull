@@ -1,0 +1,173 @@
+/* Kartın nisbəti sabitdir (3:4). Yazı nə qədər yer tutsa, qalanı şəklə düşür */
+.event-card {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 3 / 4;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #141518;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 15, 30, 0.08);
+    overflow: hidden;
+}
+
+.event-card p,
+.event-card h2 {
+    margin: 0;
+}
+
+/* flex: 1 = boş qalan bütün hündürlüyü götür */
+.event-card__media {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    /* Şəkli olmayan tədbirdə bu rəng görünür */
+    background: linear-gradient(160deg, #1d3a5c, #00162b);
+}
+
+/* Şəklin aşağı künclərindəki iki yarımdairə (bilet kimi) */
+.event-card__media::before,
+.event-card__media::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #e9ebec;
+}
+
+.event-card__media::before {
+    left: -12px;
+}
+
+.event-card__media::after {
+    right: -12px;
+}
+
+.event-card__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.event-card:hover .event-card__photo {
+    transform: scale(1.05);
+}
+
+/* Şəkli tündləşdirir ki, loqo aydın görünsün */
+.event-card__shade {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: rgba(0, 22, 43, 0.6);
+}
+
+.event-card__logo {
+    width: 57%;
+    height: 104px;
+    object-fit: contain;
+}
+
+/* ---- Yazılar ---- */
+.event-card__info {
+    padding: 16px;
+}
+
+.event-card__title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.event-card__date,
+.event-card__place,
+.event-card__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 19px;
+}
+
+.event-card .event-card__date {
+    margin-top: 8px;
+}
+
+.event-card__date svg,
+.event-card__status svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.event-card .event-card__place {
+    margin-top: 12px;
+    color: #72767d;
+}
+
+.event-card__place img {
+    flex-shrink: 0;
+    width: 18px;
+    height: 12px;
+    object-fit: cover;
+}
+
+/* Uzun ünvan sığmayanda sonu "..." olur */
+.event-card__place span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.event-card .event-card__category {
+    margin-top: 16px;
+    color: #5b6670;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 14px;
+}
+
+.event-card__status {
+    padding: 12px 22px;
+    border-top: 1px solid #e4e6e8;
+    font-weight: 600;
+}
+
+/* Tablet 768px: kart böyükdür, yazılar da böyüyür */
+@media (max-width: 768px) {
+    .event-card__info {
+        padding: 20px 24px;
+    }
+
+    .event-card__title {
+        font-size: 20px;
+    }
+
+    .event-card__date,
+    .event-card__place {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .event-card .event-card__date,
+    .event-card .event-card__place {
+        margin-top: 14px;
+    }
+
+    .event-card__logo {
+        height: 130px;
+    }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+    .event-card {
+        aspect-ratio: 4 / 5;
+    }
+}

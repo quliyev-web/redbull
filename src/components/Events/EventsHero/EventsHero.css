@@ -1,0 +1,191 @@
+.events-hero {
+  /* Yan boşluq. Başlıq və kartlar eyni xətdən başlasın deyə bir yerdə yazılıb */
+  --side: 5%;
+  /* Kartların tünd fonun içində qalan hissəsi */
+  --overlap: 136px;
+  padding-bottom: 72px;
+  background-color: #f7f7f7;
+}
+
+/* ---- Tünd hissə ---- */
+.events-hero__head {
+  position: relative;
+  padding: 200px var(--side) calc(82px + var(--overlap));
+  background-color: #00162b;
+  color: #ffffff;
+}
+
+.events-hero__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  /* Şəkil aşağıya doğru itib tünd fona qarışır */
+  mask-image: linear-gradient(#000 20%, transparent);
+}
+
+/* Yazılar şəklin üstündə qalsın */
+.events-hero__title,
+.events-hero__text {
+  position: relative;
+  margin: 0;
+}
+
+.events-hero__title {
+  margin-bottom: 6px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+}
+
+.events-hero__text {
+  color: #b3bac2;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+/* ---- Kartlar ---- */
+/* Mənfi margin kartları yuxarı, tünd fonun üstünə qaldırır */
+.events-hero__slider {
+  position: relative;
+  margin-top: calc(var(--overlap) * -1);
+}
+
+.events-hero__rail {
+  /* Ekranda neçə kart görünür və aralarındakı boşluq */
+  --count: 4;
+  --gap: 25px;
+  display: flex;
+  gap: var(--gap);
+  padding: 0 var(--side) 24px;
+  overflow-x: auto;
+  /* Sürüşmə dayananda kart sol xətdə oturur */
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--side);
+  scrollbar-width: none;
+}
+
+.events-hero__rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* 4 kartın arasında 3 boşluq var: (en - 3 boşluq) / 4 */
+.events-hero__rail > * {
+  flex: 0 0 calc((100% - (var(--count) - 1) * var(--gap)) / var(--count));
+  scroll-snap-align: start;
+}
+
+/* ---- Oxlar ---- */
+.events-hero__arrow {
+  position: absolute;
+  /* 24px rail-in aşağı boşluğudur, onsuz kartın tam ortası alınır */
+  top: calc((100% - 24px) / 2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 64px;
+  border: none;
+  background-color: #ffffff;
+  color: #141518;
+  font-size: 20px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 0 6px 16px rgba(0, 15, 30, 0.18);
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.events-hero__arrow--prev {
+  left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.events-hero__arrow--next {
+  right: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+/* Siçanı olan cihazda: ox yalnız siçan kartların üstündə olanda görünür */
+@media (hover: hover) {
+  .events-hero__arrow {
+    opacity: 0;
+  }
+
+  .events-hero__slider:hover .events-hero__arrow,
+  .events-hero__arrow:focus-visible {
+    opacity: 1;
+  }
+
+  .events-hero__arrow:hover {
+    background-color: #e6e7e8;
+  }
+}
+
+/* Laptop 1024px: 3 kart */
+@media (max-width: 1024px) {
+  .events-hero {
+    --side: 64px;
+  }
+
+  .events-hero__rail {
+    --count: 3;
+    --gap: 24px;
+  }
+}
+
+/* Tablet 768px: 2 kart */
+@media (max-width: 768px) {
+  .events-hero {
+    --side: 40px;
+    --overlap: 120px;
+  }
+
+  .events-hero__head {
+    padding-top: 156px;
+    padding-bottom: calc(64px + var(--overlap));
+  }
+
+  .events-hero__image {
+    height: 400px;
+  }
+
+  .events-hero__title {
+    font-size: 36px;
+  }
+
+  .events-hero__rail {
+    --count: 2;
+    --gap: 20px;
+  }
+}
+
+/* Mobil 500px: 1 kart, barmaqla sürüşdürülür, oxlar yoxdur */
+@media (max-width: 500px) {
+  .events-hero {
+    --side: 16px;
+  }
+
+  .events-hero__image {
+    height: 340px;
+  }
+
+  .events-hero__title {
+    font-size: 30px;
+  }
+
+  .events-hero__rail {
+    --count: 1;
+    --gap: 12px;
+  }
+
+  /* Sağda növbəti kartın kənarı görünsün */
+  .events-hero__rail > * {
+    flex-basis: calc(100% - 18px);
+  }
+
+  .events-hero__arrow {
+    display: none;
+  }
+}

@@ -21,6 +21,8 @@ function EditionRow({ id, edition, flavor, isReversed = false }) {
 
   const openProduct = () => navigate(`/ickiler/cesidler/${id}`);
 
+const openIngredients = () => navigate(`/ickiler/cesidler/${id}/terkib`);
+
   return (
     <div
       className={isReversed ? 'edition-row edition-row--reversed' : 'edition-row'}
@@ -67,7 +69,7 @@ function EditionRow({ id, edition, flavor, isReversed = false }) {
         <div className="edition-row__card">
           <div className="edition-row__card-content">
             <p className="edition-row__card-title">{flavor}</p>
-            <button className="edition-row__card-button" onClick={openProduct}>
+            <button className="edition-row__card-button" onClick={openIngredients}>
               Tərkibə bax
             </button>
           </div>

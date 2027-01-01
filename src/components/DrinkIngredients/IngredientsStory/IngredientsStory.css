@@ -1,0 +1,260 @@
+/* İki sütun: solda banka (39.5%), sağda mətnlər */
+.ingredients-story {
+    display: grid;
+    grid-template-columns: 39.5% minmax(0, 1fr);
+    padding: 150px 5% 40px 0;
+    background-color: #f7f7f7;
+    color: #000f1e;
+    /* Uçan kart səhifəni yana sürüşdürməsin.
+     hidden yox, clip: hidden olsa sticky işləmir */
+    overflow-x: clip;
+}
+.ingredients-story__side {
+  grid-row: 1 / span 2;
+}
+
+/* Banka scroll boyu ekranda ilişir */
+.ingredients-story__can-box {
+    position: sticky;
+    top: 18vh;
+    width: fit-content;
+    height: 72vh;
+    /* Bankanın ortası sütunun 52%-indədir */
+    margin-left: 52%;
+    transform: translateX(-50%);
+    filter: drop-shadow(18px 22px 20px rgba(30, 20, 70, 0.3));
+}
+
+.ingredients-story__can {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 100%;
+    width: auto;
+}
+
+/* Qapaq başda bankanın arxasında gizlənir, is-open olanda yuxarı çıxır */
+.ingredients-story__cap {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 31%;
+    height: auto;
+    opacity: 0;
+    transform: translate(-50%, 115%);
+    transition: transform 0.35s ease-out, opacity 0.1s;
+}
+
+.ingredients-story__can-box.is-open .ingredients-story__cap {
+    opacity: 1;
+    transform: translate(-50%, 14%);
+}
+
+/* Səhifə açılanda yazılar yumşaq görünür */
+.ingredients-story__content {
+    max-width: 720px;
+    animation: ingredients-in 0.6s ease;
+}
+
+@keyframes ingredients-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.ingredients-story__eyebrow {
+    margin-bottom: 18px;
+    color: #5b6670;
+    font-size: 16px;
+    font-weight: 600;
+    /* "Blue Edition" → "BLUE EDITION" */
+    text-transform: uppercase;
+}
+
+.ingredients-story__title {
+    max-width: 8em;
+    margin-bottom: 30px;
+    font-size: clamp(56px, 6.2vw, 92px);
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.ingredients-story__intro,
+.ingredients-story__section>p {
+    font-size: 19px;
+    line-height: 30px;
+    /* Axırıncı sətirdə tək söz qalmasın */
+    text-wrap: pretty;
+}
+
+.ingredients-story__intro {
+    max-width: 540px;
+}
+
+/* ---- Mündəricat ---- */
+.ingredients-story__list {
+    display: grid;
+    justify-items: start;
+    gap: 15px;
+    margin: 92px 0 64px;
+    list-style: none;
+}
+
+.ingredients-story__list a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: inherit;
+    font-size: 18px;
+    line-height: 24px;
+    text-decoration: none;
+}
+
+.ingredients-story__list a:hover {
+    text-decoration: underline;
+}
+
+.ingredients-story__list span {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #dedfe2;
+    font-size: 16px;
+}
+
+/* ---- Bölmələr ---- */
+.ingredients-story__section {
+    margin-bottom: 46px;
+    /* Mündəricatdan gələndə başlıq ekranın lap kənarına yapışmasın */
+    scroll-margin-top: 80px;
+}
+
+.ingredients-story__section h2 {
+    margin-bottom: 16px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+}
+
+.ingredients-story__section>p {
+    margin-bottom: 20px;
+}
+
+.ingredients-story__section>p a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+/* Laptop 1024px: yuxarıda banka və başlıq yan-yana, mətnlər onların altında */
+@media (max-width: 1024px) {
+  .ingredients-story {
+    grid-template-columns: 47% minmax(0, 1fr);
+    padding: 192px 40px 40px 0;
+  }
+
+  /* Banka yalnız birinci sətirdədir və artıq ilişmir */
+  .ingredients-story__side {
+    grid-row: 1;
+  }
+
+  .ingredients-story__can-box {
+    position: relative;
+    top: auto;
+    height: 494px;
+  }
+
+  .ingredients-story__top {
+    padding-top: 12px;
+  }
+
+  /* 5.2em: başlıq dörd sətrə bölünür */
+  .ingredients-story__title {
+    max-width: 5.2em;
+    font-size: 72px;
+  }
+
+  /* 1 / -1 = birinci xətdən axırıncıya qədər, yəni hər iki sütun */
+  .ingredients-story__content {
+    grid-column: 1 / -1;
+    /* min: 720px, yer çatmayanda isə 83% (17% sol boşluqdur) */
+    width: min(720px, 83%);
+    margin-left: 17%;
+  }
+
+  .ingredients-story__list {
+    margin-top: 100px;
+  }
+}
+
+/* Tablet 768px: bir sütun. Başlıq ortada, sonra banka, sonra mətnlər */
+@media (max-width: 768px) {
+  .ingredients-story {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 150px 40px 32px;
+  }
+
+  /* auto: 1024px-dəki sətir və sütun yerlərini ləğv edir */
+  .ingredients-story__side,
+  .ingredients-story__content {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  /* order: -1 başlığı bankadan əvvələ keçirir */
+  .ingredients-story__top {
+    order: -1;
+    max-width: none;
+    padding-top: 0;
+    text-align: center;
+  }
+
+  .ingredients-story__title {
+    max-width: 9em;
+    margin: 0 auto 36px;
+    font-size: 60px;
+  }
+
+  .ingredients-story__intro {
+    max-width: none;
+  }
+
+  .ingredients-story__can-box {
+    height: 560px;
+    margin: 72px auto 0;
+    transform: none;
+  }
+
+  .ingredients-story__content {
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .ingredients-story__list {
+    margin-top: 112px;
+  }
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .ingredients-story {
+    padding: 137px 24px 32px;
+  }
+
+  .ingredients-story__title {
+    max-width: 8em;
+    margin-bottom: 24px;
+    font-size: 41px;
+  }
+
+  .ingredients-story__intro,
+  .ingredients-story__section > p {
+    font-size: 17px;
+    line-height: 27px;
+  }
+}

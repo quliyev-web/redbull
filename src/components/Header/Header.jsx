@@ -18,7 +18,7 @@ function Header() {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const location = useLocation();
-  const white = location.pathname === "/dayaniqliq";
+  const white = location.pathname === "/dayaniqliq" || location.pathname.endsWith("/terkib");
   const dark = location.pathname === "/maraqlar";
 
   // aşağı scroll edəndə header yuxarı qalxıb gizlənir, yuxarı scroll edəndə geri düşür
