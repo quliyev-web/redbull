@@ -1,0 +1,440 @@
+.epizod-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  padding: 101px 32px 32px;
+  background: #fff;
+}
+
+.epizod-sekil {
+  position: relative;
+  align-self: start;
+}
+
+.epizod-sekil img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.epizod-sekil span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.epizod-metn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 62px;
+}
+
+.epizod-tag {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.epizod-tag::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 4px;
+  height: 12px;
+  border-radius: 1px;
+  background: #c8003c;
+}
+
+.epizod-hero h1 {
+  margin-top: -5px;
+  margin-bottom: 16px;
+  font-size: 56.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 64px;
+}
+
+.epizod-metn > p {
+  font-size: 24.3px;
+  line-height: 32px;
+}
+
+.epizod-yazan {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.epizod-yazan p + p {
+  color: #666f78;
+}
+
+.epizod .bars-meqale {
+  position: relative;
+  padding-top: 64px;
+}
+
+.epizod .bars-meqale .epizod-lead {
+  margin-bottom: 64px;
+  font-size: 21.25px;
+  line-height: 30px;
+}
+
+.epizod .bars-meqale > .bars-video:first-child {
+  margin-top: 0;
+}
+
+.epizod .bars-meqale strong {
+  font-size: 0.94em;
+  font-weight: 700;
+}
+
+.epizod .bars-meqale u {
+  font-weight: 700;
+  text-decoration-color: #8a8f96;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.epizod-menyu {
+  position: absolute;
+  top: 64px;
+  left: 64px;
+  width: 267px;
+}
+
+.epizod-menyu h4 {
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e2e4e6;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.epizod-menyu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  border: none;
+  background: none;
+  color: #000f1e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.epizod-menyu button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e2e4e6;
+}
+
+.epizod-bolme {
+  position: relative;
+  margin: 76px 0 72px;
+  padding-top: 24px;
+}
+
+.epizod-bolme::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: calc(-1 * (100vw - 104px) / 4);
+  border-top: 1px solid #e2e4e6;
+}
+
+.epizod-bolme span {
+  position: absolute;
+  left: calc(-1 * (100vw - 104px) / 4);
+  color: #80878e;
+  font-size: 39px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.epizod .epizod-bolme h2 {
+  margin: 0;
+  font-size: 39px;
+  line-height: 40px;
+}
+
+.epizod-sitat {
+  max-width: 760px;
+  margin: 72px 0 64px;
+  text-align: center;
+}
+
+.epizod-sitat svg {
+  color: #c8003c;
+  width: 62px;
+  height: 45px;
+}
+
+.epizod .bars-meqale .epizod-sitat p {
+  margin: 14px 0 15px;
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 64px;
+}
+
+.epizod-sitat cite {
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.epizod-foto {
+  max-width: 760px;
+  margin: 64px 0;
+}
+
+.epizod-foto.genis {
+  max-width: none;
+}
+
+.epizod-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.epizod-foto figcaption {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.epizod-foto span {
+  color: #666f78;
+  font-size: 12px;
+  line-height: 24px;
+}
+
+.trino .bars-meqale .bars-video {
+  margin-top: 64px;
+}
+
+.trino .epizod-sitat {
+  margin-bottom: 90px;
+}
+
+.trino .epizod-foto {
+  margin-top: 24px;
+}
+
+@media (max-width: 1024px) {
+  .epizod-hero {
+    padding-top: 98px;
+  }
+
+  .epizod-sekil img {
+    aspect-ratio: 445 / 702;
+  }
+
+  .epizod-metn {
+    padding-bottom: 92px;
+  }
+
+  .epizod .bars-meqale .epizod-lead {
+    font-size: 20.2px;
+  }
+
+  .epizod-hero h1 {
+    font-size: 52px;
+    line-height: 59px;
+  }
+
+  .epizod-metn > p {
+    font-size: 23.7px;
+    line-height: 31px;
+  }
+
+  .epizod-bolme::before,
+  .epizod-bolme span {
+    left: calc(-1 * (100vw - 104px) / 3);
+  }
+
+  .epizod .bars-meqale .epizod-sitat p {
+    margin-bottom: 21px;
+    font-size: 53px;
+    line-height: 59px;
+  }
+}
+
+@media (max-width: 768px) {
+  .epizod-hero {
+    display: block;
+    padding-top: 99px;
+  }
+
+  .epizod-sekil img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .epizod-metn {
+    display: block;
+    padding: 32px 8px 0 0;
+  }
+
+  .epizod-tag {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .epizod-hero h1 {
+    font-size: 45px;
+    line-height: 51px;
+  }
+
+  .epizod-metn > p {
+    font-size: 22.85px;
+  }
+
+  .epizod-yazan {
+    position: static;
+    margin-top: 30px;
+  }
+
+  .epizod .bars-meqale .epizod-lead {
+    font-size: 20px;
+    line-height: 29px;
+  }
+
+  .epizod-menyu {
+    position: static;
+    width: auto;
+    margin-bottom: 61px;
+  }
+
+  .epizod-menyu button {
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
+  .epizod-bolme {
+    margin-top: 54px;
+  }
+
+  .epizod-bolme::before {
+    left: 0;
+  }
+
+  .epizod-bolme span {
+    position: static;
+    display: block;
+    margin-bottom: 16px;
+    font-size: 35px;
+  }
+
+  .epizod .epizod-bolme h2 {
+    font-size: 35px;
+  }
+
+  .epizod-sitat {
+    max-width: 640px;
+    margin: 60px auto 64px;
+  }
+
+  .epizod-foto {
+    max-width: none;
+  }
+
+  .epizod .bars-meqale .epizod-sitat p {
+    margin-bottom: 26px;
+    font-size: 46px;
+    line-height: 51px;
+  }
+}
+
+@media (max-width: 480px) {
+  .epizod-hero {
+    padding: 72px 16px 34px;
+  }
+
+  .epizod-metn {
+    padding: 32px 0 0;
+  }
+
+  .epizod-hero h1 {
+    font-size: 35px;
+    line-height: 40px;
+  }
+
+  .epizod-metn > p {
+    font-size: 21.25px;
+    line-height: 29px;
+  }
+
+  .epizod-yazan {
+    margin-top: 33px;
+  }
+
+  .epizod .bars-meqale {
+    padding-top: 36px;
+  }
+
+  .epizod .bars-meqale .epizod-lead {
+    margin-bottom: 40px;
+    font-size: 18.25px;
+    line-height: 27px;
+  }
+
+  .epizod-menyu {
+    margin-bottom: 36px;
+  }
+
+  .epizod-menyu button {
+    margin-top: 26px;
+    font-size: 15px;
+  }
+
+  .epizod-bolme {
+    margin-top: 62px;
+  }
+
+  .epizod-bolme span,
+  .epizod .epizod-bolme h2 {
+    font-size: 31px;
+  }
+
+  .epizod-sitat {
+    margin: 40px 0 48px;
+  }
+
+  .epizod-sitat svg {
+    width: 45px;
+    height: 33px;
+  }
+
+  .epizod .bars-meqale .epizod-sitat p {
+    font-size: 35px;
+    line-height: 40px;
+  }
+
+  .trino .bars-meqale .bars-video {
+    margin-top: 40px;
+  }
+
+  .trino .epizod-sitat {
+    margin-bottom: 64px;
+  }
+}

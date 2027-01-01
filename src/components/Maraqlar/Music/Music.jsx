@@ -1,19 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import './Music.css';
 import musicBanner from '../../Images/musiqi-banner.jpg';
 import musicBannerMobil from '../../Images/musiqi-banner-mobil.jpg';
-import musicDj from '../../Images/musiqi-dj.jpg';
-import musicDjTablet from '../../Images/musiqi-dj-tablet.jpg';
-import musicNext from '../../Images/musiqi-novbeti.jpg';
+import musicBars from '../../Images/musiqi-64bars.jpg';
+import musicBarsTablet from '../../Images/musiqi-64bars-tablet.jpg';
+import musicNext from '../../Images/musiqi-64bars-novbeti.jpg';
+import house from '../../Images/musiqi-house.jpg';
 import frhyme from '../../Images/musiqi-frhyme.jpg';
 import frhymeMobil from '../../Images/musiqi-frhyme-mobil.jpg';
 import noton from '../../Images/musiqi-noton.jpg';
 import samra from '../../Images/musiqi-samra.jpg';
 import uran from '../../Images/musiqi-uran.jpg';
-import trino from '../../Images/musiqi-trino.jpg';
 
 function Music() {
+  const navigate = useNavigate();
   const listRef = useRef(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -50,22 +52,27 @@ function Music() {
 
       <div className="music-card">
         <picture>
-          <source media="(max-width: 1024px)" srcSet={musicDjTablet} />
-          <img src={musicDj} alt="" className="music-card-img" />
+          <source media="(max-width: 1024px)" srcSet={musicBarsTablet} />
+          <img src={musicBars} alt="" className="music-card-img" />
         </picture>
 
         <div className="music-card-content">
-          <h2 className="music-card-title">
-            House, techno, trance və&nbsp;daha artığı: Elektron musiqi janrlarına bələdçi
+          <h2 className="music-card-title wide">
+            Red Bull 64 Bars: Azərbaycanda ilk mövsümün yekunu
           </h2>
           <p className="music-card-text">
-            House və techno-dan drum and bass və EDM-ə qədər elektron musiqi yarandığı gündən
-            bəri yüzlərlə fərqli janra bölünüb. Bu bələdçidə elektron musiqi haqqında bilməli
-            olduğun əsas məqamları topladıq.
+            Altı reper, iki prodüser və hər epizodda 64 sətir. Red Bull 64 Bars layihəsinin
+            Azərbaycandakı ilk mövsümü başa çatdı. Gəl, onu birlikdə xatırlayaq.
           </p>
           <div className="music-card-bottom">
-            <span className="music-card-btn">Hekayəni Oxumaq</span>
-            <span className="music-card-meta">Musiqi · 11 Min</span>
+            <button
+              type="button"
+              className="music-card-btn"
+              onClick={() => navigate('/maraqlar/musiqi/64-bars')}
+            >
+              Hekayəni Oxumaq
+            </button>
+            <span className="music-card-meta">Musiqi · 4 Min</span>
           </div>
         </div>
       </div>
@@ -75,7 +82,17 @@ function Music() {
 
         <div className="music-slider">
           <div className="music-list" ref={listRef} onScroll={checkArrows}>
-            <div className="music-story">
+            <NavLink to="/maraqlar/musiqi/elektron-musiqi" className="music-story">
+              <div className="music-story-img">
+                <img src={house} alt="" />
+              </div>
+              <span className="music-story-tag">MUSİQİ</span>
+              <h3>House, techno, trance və daha artığı: Elektron musiqi janrlarına bələdçi</h3>
+              <p>House və techno-dan drum and bass və EDM-ə qədər elektron musiqi yarandığı...</p>
+              <span className="music-story-time">dəq. oxu</span>
+            </NavLink>
+
+            <NavLink to="/maraqlar/musiqi/frhyme" className="music-story">
               <div className="music-story-img">
                 <picture>
                   <source media="(max-width: 480px)" srcSet={frhymeMobil} />
@@ -86,9 +103,9 @@ function Music() {
               <h3>Red Bull 64 Bars: F'RHYME prod. ALIGEE</h3>
               <p>F'Rhyme Red Bull 64 Bars çıxışında Bakının küçələrinə qayıdır.</p>
               <span className="music-story-time">dəq. oxu</span>
-            </div>
+            </NavLink>
 
-            <div className="music-story">
+            <NavLink to="/maraqlar/musiqi/noton" className="music-story">
               <div className="music-story-img">
                 <img src={noton} alt="" />
               </div>
@@ -96,9 +113,9 @@ function Music() {
               <h3>Red Bull 64 Bars: NOTON prod. AMAL'</h3>
               <p>Milyonlarla dinlənilən mahnıların müəllifi, battle rap-in sərt səsi NOTON – Elvin...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </div>
+            </NavLink>
 
-            <div className="music-story">
+            <NavLink to="/maraqlar/musiqi/samra" className="music-story">
               <div className="music-story-img">
                 <img src={samra} alt="" />
               </div>
@@ -106,9 +123,9 @@ function Music() {
               <h3>Red Bull 64 Bars: SAMRA prod. ALIGEE</h3>
               <p>Samranı “Miracle” ilə tanıyanlar üçün bu çıxış sürpriz ola bilər lakin “Göz” və “AZN”i...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </div>
+            </NavLink>
 
-            <div className="music-story">
+            <NavLink to="/maraqlar/musiqi/uran" className="music-story">
               <div className="music-story-img">
                 <img src={uran} alt="" />
               </div>
@@ -116,17 +133,7 @@ function Music() {
               <h3>Red Bull 64 Bars URAN prod. AMAL'</h3>
               <p>Red Bull 64 Bars layihəsinin yeni epizodunda Uran iyirmi ildən artıq...</p>
               <span className="music-story-time">dəq. oxu</span>
-            </div>
-
-            <div className="music-story">
-              <div className="music-story-img">
-                <img src={trino} alt="" />
-              </div>
-              <span className="music-story-tag">MUSİQİ</span>
-              <h3>Red Bull 64 Bars: TRINO prod. AMAL'</h3>
-              <p>İKİNCİ OLMAMAQ: TRİNO-NUN RED BULL 64 BARS HEKAYƏSİ</p>
-              <span className="music-story-time">dəq. oxu</span>
-            </div>
+            </NavLink>
           </div>
 
           <button
@@ -156,15 +163,20 @@ function Music() {
         <div className="music-next-content">
           <span className="music-next-label">NÖVBƏTİ HEKAYƏNİ OXU</span>
           <div>
-            <h2>House, techno, trance və daha artığı: Elektron musiqi janrlarına bələdçi</h2>
+            <h2>Red Bull 64 Bars: Azərbaycanda ilk mövsümün&nbsp;yekunu</h2>
             <p>
-              House və techno-dan drum and bass və EDM-ə qədər elektron musiqi yarandığı gündən
-              bəri yüzlərlə fərqli janra bölünüb. Bu bələdçidə elektron musiqi haqqında bilməli
-              olduğun əsas məqamları topladıq.
+              Altı reper, iki prodüser və hər epizodda 64 sətir. Red Bull 64 Bars layihəsinin
+              Azərbaycandakı ilk mövsümü başa çatdı. Gəl, onu birlikdə xatırlayaq.
             </p>
           </div>
           <div className="music-card-bottom">
-            <span className="music-card-btn">Hekayəni Oxumaq</span>
+            <button
+              type="button"
+              className="music-card-btn"
+              onClick={() => navigate('/maraqlar/musiqi/64-bars')}
+            >
+              Hekayəni Oxumaq
+            </button>
             <span className="music-story-time">dəq. oxu</span>
           </div>
         </div>

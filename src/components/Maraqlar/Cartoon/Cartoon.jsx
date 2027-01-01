@@ -200,7 +200,7 @@ function Cartoon() {
                 </div>
               </div>
 
-              <NavLink to="/maraqlar/musiqi" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
+              <NavLink to="/maraqlar/musiqi/frhyme" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
                 <img src={frhyme} alt="" />
                 <video src={frhymeVideo} muted playsInline preload="metadata" onEnded={endVideo} />
                 <span className="cartoon-play"></span>
@@ -225,7 +225,7 @@ function Cartoon() {
                 </div>
               </NavLink>
 
-              <NavLink to="/maraqlar/musiqi" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
+              <NavLink to="/maraqlar/musiqi/noton" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
                 <img src={noton} alt="" />
                 <video src={notonVideo} muted playsInline preload="metadata" onEnded={endVideo} />
                 <span className="cartoon-play"></span>
@@ -238,7 +238,7 @@ function Cartoon() {
                 </div>
               </NavLink>
 
-              <NavLink to="/maraqlar/musiqi" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
+              <NavLink to="/maraqlar/musiqi/samra" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
                 <img src={samra} alt="" />
                 <video src={samraVideo} muted playsInline preload="metadata" onEnded={endVideo} />
                 <span className="cartoon-play"></span>
@@ -251,7 +251,7 @@ function Cartoon() {
                 </div>
               </NavLink>
 
-              <NavLink to="/maraqlar/musiqi" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
+              <NavLink to="/maraqlar/musiqi/uran" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
                 <img src={uran} alt="" />
                 <video src={uranVideo} muted playsInline preload="metadata" onEnded={endVideo} />
                 <span className="cartoon-play"></span>
@@ -264,7 +264,7 @@ function Cartoon() {
                 </div>
               </NavLink>
 
-              <NavLink to="/maraqlar/musiqi" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
+              <NavLink to="/maraqlar/musiqi/trino" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
                 <img src={trino} alt="" />
                 <video src={trinoVideo} muted playsInline preload="metadata" onEnded={endVideo} />
                 <span className="cartoon-play"></span>
@@ -277,7 +277,7 @@ function Cartoon() {
                 </div>
               </NavLink>
 
-              <NavLink to="/maraqlar/musiqi" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
+              <NavLink to="/maraqlar/musiqi/okaber" className="cartoon-card video" onClick={toTop} onMouseEnter={playVideo} onMouseLeave={stopVideo}>
                 <img src={okaber} alt="" />
                 <video src={okaberVideo} muted playsInline preload="metadata" onEnded={endVideo} />
                 <span className="cartoon-play"></span>
