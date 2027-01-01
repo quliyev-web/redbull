@@ -146,6 +146,7 @@
 .product-formula__button {
   padding: 15px 33px;
   font-size: 16px;
+  text-decoration: none;
 }
 
 /* Laptop 1024px */

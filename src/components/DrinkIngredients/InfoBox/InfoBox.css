@@ -1,0 +1,73 @@
+.info-box {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  /* Qutu mətndən 16px sola çıxır, içindəki yazı isə mətnlə bir xətdə qalır */
+  margin-left: -16px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #dedfe2;
+}
+
+/* Boz dairə qutunun sol kənarından bayıra çıxır */
+.info-box__badge {
+  position: absolute;
+  top: 59px;
+  left: -26px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #dedfe2;
+  color: #d2003c;
+  font-size: 15px;
+}
+
+.info-box__content {
+  flex: 1;
+  max-width: 344px;
+}
+
+.info-box__title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.info-box__text {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Tablet 768px: qutu mətndən hər iki tərəfə 16px çıxır, nişan yuxarı kənara keçir */
+@media (max-width: 768px) {
+  .info-box {
+    /* Yer çatmayanda kartlar mətnin altına düşür */
+    flex-wrap: wrap;
+    margin: 0 -16px;
+  }
+
+  .info-box__badge {
+    top: -26px;
+    left: 39px;
+  }
+
+  .info-box__content {
+    flex-basis: 220px;
+  }
+}
+
+/* Mobil 500px: mətn üstdə, kartlar və ya cədvəl altda */
+@media (max-width: 500px) {
+  .info-box {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .info-box__content {
+    flex-basis: auto;
+    max-width: none;
+  }
+}

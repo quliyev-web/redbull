@@ -1,0 +1,49 @@
+.nutrition-table {
+  width: 340px;
+}
+
+/* Ad solda, rəqəm sağda */
+.nutrition-table__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 17px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Rəqəm bir sətirdə qalır, uzun ad isə iki sətrə bölünə bilər */
+.nutrition-table__row span:last-child {
+  white-space: nowrap;
+}
+
+.nutrition-table__head {
+  padding: 0 17px 12px;
+}
+
+.nutrition-table__body {
+  padding: 7px 0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 15, 30, 0.08);
+}
+
+.nutrition-table__note {
+  margin-top: 12px;
+  color: #5b6670;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Mobil 500px */
+@media (max-width: 500px) {
+  .nutrition-table {
+    width: 100%;
+  }
+
+  .nutrition-table__row {
+    padding-right: 12px;
+    padding-left: 12px;
+    font-size: 15px;
+  }
+}

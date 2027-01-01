@@ -273,3 +273,20 @@
     max-width: 250px;
   }
 }
+@media (min-width: 769px) {
+  .edition-row__visual:hover .edition-row__panel {
+    margin: 0 24px;
+  }
+
+  .edition-row__visual:hover .edition-row__card {
+    right: 0;
+    left: 0;
+    height: 175px;
+    border-radius: 12px;
+  }
+
+  .edition-row__visual:hover .edition-row__card-content {
+    opacity: 1;
+    visibility: visible;
+  }
+}

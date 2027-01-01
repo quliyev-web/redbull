@@ -5,7 +5,10 @@ import ClassicDrink from './pages/ClassicDrink';
 import SugarfreeDrink from './pages/SugarfreeDrink';
 import EditionDrink from './pages/EditionDrink';
 import AllEditions from './pages/AllEditions';
+import DrinkIngredients from './pages/DrinkIngredients';
 import Header from './components/Header/Header';
+import Events from './pages/Events';
+import EventDetail from './pages/EventDetail';
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 
 
@@ -136,12 +139,18 @@ function App() {
         <Routes>
           <Route path="/ickiler" element={<Drinks />} />
           <Route path="/ickiler/klassik" element={<ClassicDrink />} />
+          <Route path="/ickiler/klassik/terkib" element={<DrinkIngredients drinkId="classic" />} />
           <Route path="/ickiler/sekersiz" element={<SugarfreeDrink />} />
+          <Route path="/ickiler/sekersiz/terkib" element={<DrinkIngredients drinkId="sugarfree" />} />
           <Route path="/ickiler/cesidler/:editionId" element={<EditionDrink />} />
+          <Route path="/ickiler/cesidler/:editionId/terkib" element={<DrinkIngredients />} />
           <Route path="/ickiler/cesidler" element={<AllEditions />} />
 
           <Route path="/Account" element={<Account />} />
           <Route path="/qeydiyyat" element={<Register />} />
+
+          <Route path="/tedbirler" element={<Events />} />
+          <Route path="/tedbirler/:eventId" element={<EventDetail />} />
 
           <Route path="/maraqlar" element={<Siyahi />} />
           <Route path="/maraqlar/musiqi" element={<Music />} />
