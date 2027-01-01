@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap');
 
 * {
   box-sizing: border-box;
@@ -9,7 +9,7 @@ body {
 }
 
 .app {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Albert Sans', sans-serif;
   color: #0a1a2f;
 }
 

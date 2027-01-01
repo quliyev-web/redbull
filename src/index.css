@@ -1,1 +1,93 @@
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin.woff2') format('woff2');
+  size-adjust: 94%;
+  ascent-override: 113.8%;
+  descent-override: 39.89%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin-ext.woff2') format('woff2');
+  size-adjust: 94%;
+  ascent-override: 113.8%;
+  descent-override: 39.89%;
+  line-gap-override: 0%;
+  unicode-range: U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1CD-1CE, U+1E6-1EB, U+1FC-1FD, U+218-21B, U+232-233, U+259, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 540;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin.woff2') format('woff2');
+  size-adjust: 98.3%;
+  ascent-override: 108.9%;
+  descent-override: 38.15%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 540;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin-ext.woff2') format('woff2');
+  size-adjust: 98.3%;
+  ascent-override: 108.9%;
+  descent-override: 38.15%;
+  line-gap-override: 0%;
+  unicode-range: U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1CD-1CE, U+1E6-1EB, U+1FC-1FD, U+218-21B, U+232-233, U+259, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin.woff2') format('woff2');
+  ascent-override: 107%;
+  descent-override: 37.5%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin-ext.woff2') format('woff2');
+  ascent-override: 107%;
+  descent-override: 37.5%;
+  line-gap-override: 0%;
+  unicode-range: U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1CD-1CE, U+1E6-1EB, U+1FC-1FD, U+218-21B, U+232-233, U+259, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 760;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin.woff2') format('woff2');
+  size-adjust: 101.2%;
+  ascent-override: 105.7%;
+  descent-override: 37.06%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Albert Sans';
+  font-weight: 760;
+  font-display: swap;
+  src: url('./fonts/AlbertSans-latin-ext.woff2') format('woff2');
+  size-adjust: 101.2%;
+  ascent-override: 105.7%;
+  descent-override: 37.06%;
+  line-gap-override: 0%;
+  unicode-range: U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+1CD-1CE, U+1E6-1EB, U+1FC-1FD, U+218-21B, U+232-233, U+259, U+2C7, U+2DD, U+1E80-1E85, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113;
+}

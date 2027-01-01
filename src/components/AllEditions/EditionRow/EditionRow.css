@@ -256,7 +256,7 @@
 
   .edition-row__title {
     margin-bottom: 16px;
-    font-size: clamp(32px, 10vw, 40px);
+    font-size: clamp(32px, 9.8vw, 40px);
   }
 
   .edition-row__text {

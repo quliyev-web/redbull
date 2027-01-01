@@ -84,7 +84,7 @@
 .music-card-text {
   max-width: 620px;
   margin: 0 0 44px;
-  font-size: 16px;
+  font-size: 15.85px;
   font-weight: 600;
   line-height: 24px;
 }
@@ -101,6 +101,7 @@
   justify-content: center;
   height: 40px;
   padding: 0 20px;
+  border: none;
   border-radius: 20px;
   background: #db0a40;
   font-size: 16px;
@@ -108,6 +109,7 @@
   color: #fff;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: background 0.3s ease;
 }
 
@@ -115,6 +117,49 @@
   color: #a7afb7;
   font-size: 16px;
   font-weight: 500;
+}
+
+.music-card-title.solo {
+  margin-bottom: 56px;
+}
+
+.music-card-btn.play {
+  gap: 10px;
+}
+
+.music-card-tv {
+  height: 27px;
+}
+
+.music-card-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 4px;
+  border-radius: 16px;
+  background: rgba(0, 13, 28, 0.6);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.music-card-person img {
+  width: 22px;
+  border-radius: 50%;
+}
+
+.music-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.music-card-video.playing {
+  opacity: 1;
 }
 
 /* ===== "Daha çox hekayə oxu" karuseli ===== */
@@ -184,7 +229,7 @@
 .music-story h3 {
   margin: 6px 0 8px;
   color: #000814;
-  font-size: 16px;
+  font-size: 15.92px;
   font-weight: 700;
   line-height: 24px;
 }
@@ -260,6 +305,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
 .music-next-content {
@@ -304,7 +350,99 @@
   line-height: 24px;
 }
 
+.music-events {
+  margin: 120px 64px 0;
+}
+
+.music-events-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.music-events-top h2 {
+  margin: 0;
+  color: #000814;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.music-events-top button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #d3d5d7;
+  border-radius: 18px;
+  background: none;
+  color: #000814;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.music-event {
+  display: flex;
+  flex-direction: column;
+  width: 49.2%;
+}
+
+.music-event-img {
+  aspect-ratio: 855 / 489;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.music-event-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.music-event h3 {
+  margin: 8px 0 10px;
+  color: #000814;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.music-event p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0 0 12px;
+  color: #666a6e;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.music-event-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #666a6e;
+  font-size: 14px;
+  line-height: 20px;
+}
+
 @media screen and (hover: hover) {
+  .music-event:hover img {
+    transform: scale(1.05);
+  }
+
+  .music-events-top button:hover {
+    background: #e5e5e5;
+  }
+
   /* mouse kartın üstünə gələndə şəkil yavaş böyüyür */
   .music-card:hover .music-card-img {
     transform: scale(1.05);
@@ -317,6 +455,10 @@
 
   /* karusel: şəkil böyüyür, oxlar görünür */
   .music-story:hover img {
+    transform: scale(1.05);
+  }
+
+  .music-next-img:hover img {
     transform: scale(1.05);
   }
 
@@ -427,7 +569,7 @@
 
   .music-card-title,
   .music-next-content h2 {
-    font-size: 36px;
+    font-size: 35px;
     line-height: 40px;
   }
 
@@ -596,7 +738,7 @@
     grid-column: 2;
     grid-row: 2;
     margin: 0 0 4px;
-    font-size: 13.3px;
+    font-size: 13.65px;
     font-weight: 500;
     line-height: 19px;
   }
@@ -618,7 +760,7 @@
 
   .music-next-content h2 {
     margin-bottom: 12px;
-    font-size: clamp(26px, 8.27vw, 31px);
+    font-size: clamp(26px, 8.13vw, 30.5px);
     line-height: 1.1;
   }
 
@@ -629,5 +771,83 @@
 
   .music-next-content .music-card-btn {
     display: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .music-events {
+    margin: 116px 40px 0;
+  }
+
+  .music-events-top {
+    margin-bottom: 32px;
+  }
+
+  .music-events-top h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .music-event {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .music-card-title.solo {
+    margin-bottom: 16px;
+  }
+
+  .music-events {
+    margin: 76px 16px 0;
+  }
+
+  .music-events-top {
+    margin-bottom: 28px;
+  }
+
+  .music-events-top h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+
+.music-light .music-banner {
+  height: 409px;
+  background: none;
+}
+
+.music-light .music-banner::after {
+  display: none;
+}
+
+.music-light .music-title {
+  top: 138px;
+  color: #000814;
+}
+
+@media screen and (max-width: 768px) {
+  .music-light .music-banner {
+    height: 327px;
+  }
+
+  .music-light .music-title {
+    top: 97px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .music-light .music-banner {
+    height: 322px;
+  }
+
+  .music-light .music-title {
+    top: 98px;
+  }
+}
+
+@media screen and (min-width: 481px) {
+  .music-card-title.wide {
+    max-width: 640px;
   }
 }
